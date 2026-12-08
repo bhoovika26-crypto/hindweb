@@ -42,6 +42,7 @@ export interface PageSectionContent {
     subtitle?: string;
     description: string;
     mediaId?: string;
+    galleryMediaIds?: string[];
     href?: string;
     badge?: string;
   }>;

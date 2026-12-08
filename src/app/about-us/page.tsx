@@ -109,15 +109,15 @@ export default function AboutUsPage() {
           <div className="border-t-2 border-[#494331] pt-6">
             <p className="label-eyebrow text-[#494331]">Our Vision</p>
             <p className="font-display text-2xl sm:text-3xl text-[#222222] mt-4 leading-snug">
-              TO BE INDIA&apos;S MOST TRUSTED NAME IN TIMBER AND WOOD, BUILT ON QUALITY, TRUST AND
-              RESPONSIBLE SOURCING.
+              To be India&apos;s most trusted name in timber and wood, built on quality, trust and
+              responsible sourcing.
             </p>
           </div>
           <div className="border-t-2 border-[#494331] pt-6">
             <p className="label-eyebrow text-[#494331]">Our Mission</p>
             <p className="font-display text-2xl sm:text-3xl text-[#222222] mt-4 leading-snug">
-              TO PROVIDE QUALITY WOOD AND SAWMILL SERVICES THAT HELP PEOPLE BUILD, CRAFT AND CREATE
-              SPACES THAT LAST.
+              To provide quality wood and sawmill services that help people build, craft and create
+              spaces that last.
             </p>
           </div>
           <div className="border-t-2 border-[#494331] pt-6">

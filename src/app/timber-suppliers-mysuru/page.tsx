@@ -63,12 +63,25 @@ export default function HomePage() {
 
   const inspiredItems = (inspiredSec?.published.items || []).map((item) => {
     const media = getMediaById(store, item.mediaId);
+    const orderedIds = Array.from(
+      new Set([item.mediaId, ...(item.galleryMediaIds || [])].filter(Boolean) as string[])
+    );
+    const gallery = orderedIds.map((id) => {
+      const gm = getMediaById(store, id);
+      return {
+        url: gm?.url || getMediaUrl(store, id),
+        title: item.title,
+        caption: gm?.caption || item.description,
+        alt: gm?.altText || item.title,
+      };
+    });
     return {
       id: item.id,
       title: item.title,
       description: item.description,
       imageUrl: media?.url || '/media/spaces/doors-windows.webp',
       alt: media?.altText || item.title,
+      gallery,
     };
   });
 
@@ -222,34 +235,38 @@ export default function HomePage() {
               </Link>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
               {(productsSec?.published.items || []).map((item, idx) => (
                 <Link
                   key={item.id}
                   href={item.href || '/products/timber-plywood/'}
                   data-cursor="EXPLORE"
-                  className="group block border border-[#494331]/15 bg-[#EAECE7] rounded-sm overflow-hidden hover:border-[#494331]/45 transition"
+                  className="group flex flex-col justify-between border border-[#494331]/15 bg-[#EAECE7] rounded-2xl overflow-hidden hover:border-[#494331]/45 transition"
                 >
-                  <div className="aspect-[16/10] overflow-hidden bg-[#222222]">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
-                      src={getMediaUrl(store, item.mediaId)}
-                      alt={item.title}
-                      loading="lazy"
-                      className="h-full w-full object-cover group-hover:scale-105 transition-transform duration-700"
-                    />
-                  </div>
-                  <div className="p-6 sm:p-8 flex items-start justify-between gap-4">
-                    <div>
+                  <div>
+                    <div className="aspect-[4/3] overflow-hidden bg-[#222222]">
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img
+                        src={getMediaUrl(store, item.mediaId)}
+                        alt={item.title}
+                        loading="lazy"
+                        className="h-full w-full object-cover group-hover:scale-105 transition-transform duration-700"
+                      />
+                    </div>
+                    <div className="p-5 pb-3">
                       <span className="text-[11px] uppercase tracking-[0.2em] text-[#878472]">
                         0{idx + 1}
                       </span>
-                      <h3 className="font-display text-3xl text-[#494331] mt-1 group-hover:text-[#222222] transition">
+                      <h3 className="font-display text-2xl text-[#494331] mt-1 group-hover:text-[#222222] transition">
                         {item.title}
                       </h3>
-                      <p className="mt-2 text-sm text-[#222222]/80">{item.description}</p>
+                      <p className="mt-2 text-xs sm:text-sm text-[#222222]/80 leading-relaxed">
+                        {item.description}
+                      </p>
                     </div>
-                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[#494331]/25 text-[#494331] group-hover:bg-[#494331] group-hover:text-[#DCE0D9] transition">
+                  </div>
+                  <div className="px-5 pb-5 pt-2 flex justify-end">
+                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[#494331]/25 text-[#494331] group-hover:bg-[#494331] group-hover:text-[#DCE0D9] transition">
                       <ArrowUpRight className="h-4 w-4" />
                     </span>
                   </div>

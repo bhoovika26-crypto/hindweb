@@ -25,10 +25,20 @@ export default function TimberRoundLogsPage() {
     .sort((a, b) => a.displayOrder - b.displayOrder)
     .map((p) => {
       const m = getMediaById(store, p.featuredMediaId);
+      const orderedIds = Array.from(new Set([p.featuredMediaId, ...p.mediaIds])).filter(Boolean);
+      const gallery = orderedIds.map((id) => {
+        const gm = getMediaById(store, id);
+        return {
+          url: gm?.url || getMediaUrl(store, id),
+          alt: gm?.altText || p.name,
+          title: gm?.title || p.name,
+        };
+      });
       return {
         ...p,
         imageUrl: m?.url || '/media/timber/teakwood-logs.webp',
         altText: m?.altText || p.name,
+        gallery,
       };
     });
 

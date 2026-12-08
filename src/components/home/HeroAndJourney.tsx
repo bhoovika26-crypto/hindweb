@@ -29,11 +29,37 @@ export function HeroAndJourney({
   const [activeStage, setActiveStage] = useState(0);
 
   useEffect(() => {
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (reduced) return;
+    const updateActiveStage = () => {
+      const cards = Array.from(document.querySelectorAll<HTMLElement>('.journey-stage-card'));
+      if (cards.length === 0) return;
+      const targetY = window.innerHeight * 0.45;
+      let bestIdx = 0;
+      let bestDist = Infinity;
+      cards.forEach((card, idx) => {
+        const rect = card.getBoundingClientRect();
+        const center = rect.top + rect.height / 2;
+        const dist = Math.abs(center - targetY);
+        if (dist < bestDist) {
+          bestDist = dist;
+          bestIdx = idx;
+        }
+      });
+      setActiveStage(bestIdx);
+    };
 
-    const ctx = gsap.context(() => {
-      // Hero subtle parallax depth
+    updateActiveStage();
+    window.addEventListener('scroll', updateActiveStage, { passive: true });
+    window.addEventListener('resize', updateActiveStage, { passive: true });
+
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduced) {
+      return () => {
+        window.removeEventListener('scroll', updateActiveStage);
+        window.removeEventListener('resize', updateActiveStage);
+      };
+    }
+
+    const heroCtx = gsap.context(() => {
       gsap.to('.hero-bg-layer', {
         yPercent: 14,
         scale: 1.08,
@@ -45,18 +71,11 @@ export function HeroAndJourney({
           scrub: true,
         },
       });
+    }, heroRef);
 
-      // Stage activation as user scrolls naturally through the 8-stage editorial timeline
+    const journeyCtx = gsap.context(() => {
       const cards = gsap.utils.toArray<HTMLElement>('.journey-stage-card');
-      cards.forEach((card, idx) => {
-        ScrollTrigger.create({
-          trigger: card,
-          start: 'top center',
-          end: 'bottom center',
-          onEnter: () => setActiveStage(idx),
-          onEnterBack: () => setActiveStage(idx),
-        });
-
+      cards.forEach((card) => {
         gsap.fromTo(
           card.querySelector('.journey-img-mask'),
           { clipPath: 'inset(8% 4% 8% 4%)', scale: 1.05 },
@@ -73,9 +92,14 @@ export function HeroAndJourney({
           }
         );
       });
-    }, [heroRef, journeyRef]);
+    }, journeyRef);
 
-    return () => ctx.revert();
+    return () => {
+      window.removeEventListener('scroll', updateActiveStage);
+      window.removeEventListener('resize', updateActiveStage);
+      heroCtx.revert();
+      journeyCtx.revert();
+    };
   }, [speedPreset]);
 
   const visibleStages = stages.filter((s) => s.isVisible);
@@ -117,6 +141,40 @@ export function HeroAndJourney({
           )}
           <div className="absolute inset-0 bg-gradient-to-t from-[#222222] via-[#222222]/45 to-[#222222]/55" />
         </div>
+
+        {/* Seamless Rolling Photographic Fog Layers (when no hero video is active) */}
+        {!heroVideoUrl && (
+          <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden z-[2]">
+            <div className="animate-fog-roll flex h-full w-[200%] opacity-65">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="https://manrgtqcjxjozliwfqve.supabase.co/storage/v1/object/public/media/brand/hero-fog-layer.png"
+                alt=""
+                className="h-full w-1/2 object-cover"
+              />
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="https://manrgtqcjxjozliwfqve.supabase.co/storage/v1/object/public/media/brand/hero-fog-layer.png"
+                alt=""
+                className="h-full w-1/2 object-cover scale-x-[-1]"
+              />
+            </div>
+            <div className="animate-fog-roll-reverse absolute inset-0 flex h-full w-[200%] opacity-40">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="https://manrgtqcjxjozliwfqve.supabase.co/storage/v1/object/public/media/brand/hero-fog-layer.png"
+                alt=""
+                className="h-full w-1/2 object-cover scale-x-[-1]"
+              />
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="https://manrgtqcjxjozliwfqve.supabase.co/storage/v1/object/public/media/brand/hero-fog-layer.png"
+                alt=""
+                className="h-full w-1/2 object-cover"
+              />
+            </div>
+          </div>
+        )}
 
         <div className="relative z-10 mx-auto max-w-7xl w-full px-5 sm:px-8 pt-32 pb-16 sm:pb-24">
           <div className="max-w-4xl">
@@ -176,24 +234,31 @@ export function HeroAndJourney({
                   seasoned, and finished into enduring architectural spaces.
                 </p>
 
-                <div className="mt-8 space-y-2 border-l border-[#DCE0D9]/15 pl-4">
-                  {visibleStages.map((st, idx) => (
-                    <button
-                      key={st.id}
-                      type="button"
-                      onClick={() => {
-                        const el = document.getElementById(`journey-stage-${st.stageNumber}`);
-                        el?.scrollIntoView({ behavior: 'smooth', block: 'center' });
-                      }}
-                      className={`block text-left text-xs tracking-wider transition py-1 ${
-                        activeStage === idx
-                          ? 'text-[#DCE0D9] font-semibold translate-x-1'
-                          : 'text-[#878472] hover:text-[#C1BCAC]'
-                      }`}
-                    >
-                      0{st.stageNumber} · {st.title}
-                    </button>
-                  ))}
+                <div className="mt-8 space-y-1.5 border-l border-[#DCE0D9]/15">
+                  {visibleStages.map((st, idx) => {
+                    const isActive = activeStage === idx;
+                    return (
+                      <button
+                        key={st.id}
+                        type="button"
+                        onClick={() => {
+                          const el = document.getElementById(`journey-stage-${st.stageNumber}`);
+                          el?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                        }}
+                        className={`flex items-center gap-2.5 text-left text-xs tracking-wider transition-all duration-300 py-1.5 pl-4 -ml-px border-l-2 ${
+                          isActive
+                            ? 'border-[#E09F5A] text-[#DCE0D9] font-semibold translate-x-1.5'
+                            : 'border-transparent text-[#878472] hover:text-[#C1BCAC]'
+                        }`}
+                      >
+                        <span className={isActive ? 'text-[#E09F5A]' : ''}>
+                          0{st.stageNumber}
+                        </span>
+                        <span>·</span>
+                        <span>{st.title}</span>
+                      </button>
+                    );
+                  })}
                 </div>
               </div>
 

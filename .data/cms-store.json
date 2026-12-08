@@ -1,6 +1,42 @@
 {
   "media": [
     {
+      "id": "media-1796738667467-i8i3",
+      "fileName": "high-angle-shot-beautiful-forest-with-lot-green--1796738666271-z043.webp",
+      "url": "https://manrgtqcjxjozliwfqve.supabase.co/storage/v1/object/public/media/library/high-angle-shot-beautiful-forest-with-lot-green--1796738666271-z043.webp",
+      "title": "high angle shot beautiful forest with lot green trees enveloped fog new zealand",
+      "description": "",
+      "caption": "",
+      "altText": "high angle shot beautiful forest with lot green trees enveloped fog new zealand",
+      "category": "spaces",
+      "associatedTarget": "",
+      "aspectRatio": "16:9",
+      "focalPoint": "50% 50%",
+      "displayOrder": 38,
+      "sourceStatus": "original",
+      "width": 2200,
+      "height": 1463,
+      "createdAt": "2026-12-08T14:04:27.467Z"
+    },
+    {
+      "id": "media-1796737387554-fjlk",
+      "fileName": "high-angle-shot-beautiful-forest-with-lot-green--1796737385667-jbta.webp",
+      "url": "https://manrgtqcjxjozliwfqve.supabase.co/storage/v1/object/public/media/library/high-angle-shot-beautiful-forest-with-lot-green--1796737385667-jbta.webp",
+      "title": "high angle shot beautiful forest with lot green trees enveloped fog new zealand",
+      "description": "",
+      "caption": "",
+      "altText": "high angle shot beautiful forest with lot green trees enveloped fog new zealand",
+      "category": "general",
+      "associatedTarget": "",
+      "aspectRatio": "16:9",
+      "focalPoint": "50% 50%",
+      "displayOrder": 37,
+      "sourceStatus": "original",
+      "width": 2200,
+      "height": 1463,
+      "createdAt": "2026-12-08T13:43:07.554Z"
+    },
+    {
       "id": "media-1796662126587-r77w",
       "fileName": "high-angle-shot-beautiful-forest-with-lot-green--1796662123391-5pf2.webp",
       "url": "https://manrgtqcjxjozliwfqve.supabase.co/storage/v1/object/public/media/library/high-angle-shot-beautiful-forest-with-lot-green--1796662123391-5pf2.webp",
@@ -41,7 +77,7 @@
       "fileName": "stage-1-forest.webp",
       "url": "https://manrgtqcjxjozliwfqve.supabase.co/storage/v1/object/public/media/site/hero/stage-1-forest.webp",
       "title": "Stage 1 — The Origin of Wood",
-      "description": "Mature trees in a natural forest environment.",
+      "description": "Source: Wikimedia Commons — File:Forest Owlet (Heteroglaux blewitti) on a Teak tree top..jpg",
       "caption": "Stage 1 — The origin of wood (Illustrative)",
       "altText": "Mature teak and hardwood forest trees in natural morning light",
       "category": "journey",
@@ -49,9 +85,9 @@
       "aspectRatio": "16:9",
       "focalPoint": "50% 50%",
       "displayOrder": 2,
-      "sourceStatus": "placeholder",
-      "width": 1600,
-      "height": 900,
+      "sourceStatus": "original",
+      "width": 1161,
+      "height": 771,
       "createdAt": "2026-12-07T10:00:00.000Z"
     },
     {
@@ -113,7 +149,7 @@
       "fileName": "stage-5-seasoning.webp",
       "url": "https://manrgtqcjxjozliwfqve.supabase.co/storage/v1/object/public/media/site/hero/stage-5-seasoning.webp",
       "title": "Stage 5 — Drying and Seasoning",
-      "description": "Neatly organised timber undergoing drying and seasoning.",
+      "description": "Source: Wikimedia Commons — File:StateLibQld 2 120248 Construction of the U.S. Army camp, Camp Cable.jpg",
       "caption": "Stage 5 — Drying and seasoning (Illustrative)",
       "altText": "Sawn hardwood planks stacked with air-drying spacers for seasoning",
       "category": "journey",
@@ -121,9 +157,9 @@
       "aspectRatio": "16:9",
       "focalPoint": "50% 50%",
       "displayOrder": 6,
-      "sourceStatus": "placeholder",
-      "width": 1600,
-      "height": 900,
+      "sourceStatus": "original",
+      "width": 1000,
+      "height": 609,
       "createdAt": "2026-12-07T10:00:00.000Z"
     },
     {
@@ -131,7 +167,7 @@
       "fileName": "stage-6-finishing.webp",
       "url": "https://manrgtqcjxjozliwfqve.supabase.co/storage/v1/object/public/media/site/hero/stage-6-finishing.webp",
       "title": "Stage 6 — Processing and Finishing",
-      "description": "Refined wooden planks, finished surfaces and detailed natural grain.",
+      "description": "Source: Wikimedia Commons — File:Woodworking hand tools on timber planks 02.jpg",
       "caption": "Stage 6 — Processing and finishing (Illustrative)",
       "altText": "Smoothly planed golden teakwood planks showing natural grain",
       "category": "journey",
@@ -139,9 +175,9 @@
       "aspectRatio": "16:9",
       "focalPoint": "50% 50%",
       "displayOrder": 7,
-      "sourceStatus": "placeholder",
-      "width": 1600,
-      "height": 900,
+      "sourceStatus": "original",
+      "width": 1280,
+      "height": 853,
       "createdAt": "2026-12-07T10:00:00.000Z"
     },
     {
@@ -149,7 +185,7 @@
       "fileName": "stage-7-storage.webp",
       "url": "https://manrgtqcjxjozliwfqve.supabase.co/storage/v1/object/public/media/site/hero/stage-7-storage.webp",
       "title": "Stage 7 — Quality Inspection and Storage",
-      "description": "Neatly organised finished timber materials.",
+      "description": "Source: Wikimedia Commons — File:The Lumber Yards of Asadabad-2.jpg",
       "caption": "Stage 7 — Quality inspection and storage (Illustrative)",
       "altText": "Organised timber warehouse with graded sawn timber stacks",
       "category": "journey",
@@ -157,9 +193,9 @@
       "aspectRatio": "16:9",
       "focalPoint": "50% 50%",
       "displayOrder": 8,
-      "sourceStatus": "placeholder",
-      "width": 1600,
-      "height": 900,
+      "sourceStatus": "original",
+      "width": 1280,
+      "height": 853,
       "createdAt": "2026-12-07T10:00:00.000Z"
     },
     {
@@ -193,8 +229,8 @@
       "aspectRatio": "3:4",
       "focalPoint": "50% 50%",
       "displayOrder": 10,
-      "sourceStatus": "placeholder",
-      "width": 900,
+      "sourceStatus": "ai_generated",
+      "width": 896,
       "height": 1200,
       "createdAt": "2026-12-07T10:00:00.000Z"
     },
@@ -211,8 +247,8 @@
       "aspectRatio": "3:4",
       "focalPoint": "50% 50%",
       "displayOrder": 11,
-      "sourceStatus": "placeholder",
-      "width": 900,
+      "sourceStatus": "ai_generated",
+      "width": 896,
       "height": 1200,
       "createdAt": "2026-12-07T10:00:00.000Z"
     },
@@ -229,8 +265,8 @@
       "aspectRatio": "3:4",
       "focalPoint": "50% 50%",
       "displayOrder": 12,
-      "sourceStatus": "placeholder",
-      "width": 900,
+      "sourceStatus": "ai_generated",
+      "width": 896,
       "height": 1200,
       "createdAt": "2026-12-07T10:00:00.000Z"
     },
@@ -239,7 +275,7 @@
       "fileName": "bedroom-wardrobes.webp",
       "url": "https://manrgtqcjxjozliwfqve.supabase.co/storage/v1/object/public/media/site/spaces/bedroom-wardrobes.webp",
       "title": "Bedroom & Wardrobes",
-      "description": "Beds, wardrobes and frames built to last",
+      "description": "Source: Wikimedia Commons — File:Bedroom with wooden bed (1133).jpg",
       "caption": "Bedroom & Wardrobes",
       "altText": "Solid wood bed frame and floor-to-ceiling wooden wardrobes",
       "category": "spaces",
@@ -247,9 +283,9 @@
       "aspectRatio": "3:4",
       "focalPoint": "50% 50%",
       "displayOrder": 13,
-      "sourceStatus": "placeholder",
-      "width": 900,
-      "height": 1200,
+      "sourceStatus": "original",
+      "width": 1280,
+      "height": 720,
       "createdAt": "2026-12-07T10:00:00.000Z"
     },
     {
@@ -257,7 +293,7 @@
       "fileName": "teakwood-logs.webp",
       "url": "https://manrgtqcjxjozliwfqve.supabase.co/storage/v1/object/public/media/site/timber/teakwood-logs.webp",
       "title": "Teakwood Round Logs",
-      "description": "Premium, durable wood for fine furniture and doors.",
+      "description": "Source: Wikimedia Commons — File:Teak wood -cross section.jpg",
       "caption": "Teakwood — Illustrative Sample",
       "altText": "Golden-brown teakwood round logs with rich heartwood grain",
       "category": "timber",
@@ -265,9 +301,9 @@
       "aspectRatio": "1:1",
       "focalPoint": "50% 50%",
       "displayOrder": 14,
-      "sourceStatus": "placeholder",
-      "width": 1000,
-      "height": 1000,
+      "sourceStatus": "original",
+      "width": 1280,
+      "height": 960,
       "createdAt": "2026-12-07T10:00:00.000Z"
     },
     {
@@ -275,7 +311,7 @@
       "fileName": "silverwood-logs.webp",
       "url": "https://manrgtqcjxjozliwfqve.supabase.co/storage/v1/object/public/media/site/timber/silverwood-logs.webp",
       "title": "Silverwood Round Logs",
-      "description": "Light, versatile wood for everyday carpentry.",
+      "description": "Source: Wikimedia Commons — File:Man hitting timber pole with axe (AM 81242-1).jpg",
       "caption": "Silverwood — Illustrative Sample",
       "altText": "Light-toned silverwood round logs with fine straight grain",
       "category": "timber",
@@ -283,9 +319,9 @@
       "aspectRatio": "1:1",
       "focalPoint": "50% 50%",
       "displayOrder": 15,
-      "sourceStatus": "placeholder",
-      "width": 1000,
-      "height": 1000,
+      "sourceStatus": "original",
+      "width": 943,
+      "height": 1275,
       "createdAt": "2026-12-07T10:00:00.000Z"
     },
     {
@@ -293,7 +329,7 @@
       "fileName": "mahogany-logs.webp",
       "url": "https://manrgtqcjxjozliwfqve.supabase.co/storage/v1/object/public/media/site/timber/mahogany-logs.webp",
       "title": "Mahogany Round Logs",
-      "description": "Rich, deep-toned wood for premium interiors.",
+      "description": "Source: Wikimedia Commons — File:Man in front of mahogany wood pile (3409402647).jpg",
       "caption": "Mahogany — Illustrative Sample",
       "altText": "Deep reddish-brown mahogany round logs with smooth grain",
       "category": "timber",
@@ -301,9 +337,9 @@
       "aspectRatio": "1:1",
       "focalPoint": "50% 50%",
       "displayOrder": 16,
-      "sourceStatus": "placeholder",
-      "width": 1000,
-      "height": 1000,
+      "sourceStatus": "original",
+      "width": 754,
+      "height": 1050,
       "createdAt": "2026-12-07T10:00:00.000Z"
     },
     {
@@ -311,7 +347,7 @@
       "fileName": "pine-logs.webp",
       "url": "https://manrgtqcjxjozliwfqve.supabase.co/storage/v1/object/public/media/site/timber/pine-logs.webp",
       "title": "Pine Round Logs",
-      "description": "Smooth, light wood for furniture and packing.",
+      "description": "Source: Wikimedia Commons — File:PONDEROSA PINE LOGS STACKED AT PINE INDUSTRY MILL - NARA - 542595.jpg",
       "caption": "Pinewood — Illustrative Sample",
       "altText": "Light blonde pinewood round logs showing natural growth rings",
       "category": "timber",
@@ -319,9 +355,9 @@
       "aspectRatio": "1:1",
       "focalPoint": "50% 50%",
       "displayOrder": 17,
-      "sourceStatus": "placeholder",
-      "width": 1000,
-      "height": 1000,
+      "sourceStatus": "original",
+      "width": 1280,
+      "height": 1901,
       "createdAt": "2026-12-07T10:00:00.000Z"
     },
     {
@@ -329,7 +365,7 @@
       "fileName": "neem-logs.webp",
       "url": "https://manrgtqcjxjozliwfqve.supabase.co/storage/v1/object/public/media/site/timber/neem-logs.webp",
       "title": "Neem Round Logs",
-      "description": "Naturally strong wood for furniture and carpentry.",
+      "description": "Source: Wikimedia Commons — File:Persian Lilac Tree (429544125).jpg",
       "caption": "Neemwood — Illustrative Sample",
       "altText": "Warm reddish-amber neemwood round logs with dense grain",
       "category": "timber",
@@ -337,9 +373,9 @@
       "aspectRatio": "1:1",
       "focalPoint": "50% 50%",
       "displayOrder": 18,
-      "sourceStatus": "placeholder",
-      "width": 1000,
-      "height": 1000,
+      "sourceStatus": "original",
+      "width": 1280,
+      "height": 960,
       "createdAt": "2026-12-07T10:00:00.000Z"
     },
     {
@@ -347,7 +383,7 @@
       "fileName": "honne-logs.webp",
       "url": "https://manrgtqcjxjozliwfqve.supabase.co/storage/v1/object/public/media/site/timber/honne-logs.webp",
       "title": "Honne Round Logs",
-      "description": "Hard, sturdy wood for construction and frames.",
+      "description": "Source: Wikimedia Commons — File:Jerome Relocation Center, Denson, Arkansas. Unloading cut timber at sawmill. Logs are hardwood oak . . . - NARA - 538821.jpg",
       "caption": "Honnewood — Illustrative Sample",
       "altText": "Dense dark golden-red honnewood round logs",
       "category": "timber",
@@ -355,9 +391,9 @@
       "aspectRatio": "1:1",
       "focalPoint": "50% 50%",
       "displayOrder": 19,
-      "sourceStatus": "placeholder",
-      "width": 1000,
-      "height": 1000,
+      "sourceStatus": "original",
+      "width": 1280,
+      "height": 1274,
       "createdAt": "2026-12-07T10:00:00.000Z"
     },
     {
@@ -365,7 +401,7 @@
       "fileName": "nandi-logs.webp",
       "url": "https://manrgtqcjxjozliwfqve.supabase.co/storage/v1/object/public/media/site/timber/nandi-logs.webp",
       "title": "Nandi Round Logs",
-      "description": "Dependable wood for structural and general use.",
+      "description": "Source: Wikimedia Commons — File:A-wood logs in saw mill.jpg",
       "caption": "Nandiwood — Illustrative Sample",
       "altText": "Medium-brown nandiwood round logs with cross-cut ends",
       "category": "timber",
@@ -373,9 +409,9 @@
       "aspectRatio": "1:1",
       "focalPoint": "50% 50%",
       "displayOrder": 20,
-      "sourceStatus": "placeholder",
-      "width": 1000,
-      "height": 1000,
+      "sourceStatus": "original",
+      "width": 1280,
+      "height": 962,
       "createdAt": "2026-12-07T10:00:00.000Z"
     },
     {
@@ -383,7 +419,7 @@
       "fileName": "mathi-logs.webp",
       "url": "https://manrgtqcjxjozliwfqve.supabase.co/storage/v1/object/public/media/site/timber/mathi-logs.webp",
       "title": "Mathi Round Logs",
-      "description": "Strong wood for beams, doors and windows.",
+      "description": "Source: Wikimedia Commons — File:Defects in timber caused by insects (1490) (20658326730).jpg",
       "caption": "Mathiwood — Illustrative Sample",
       "altText": "Heavy dark-brown mathiwood round logs with figured grain",
       "category": "timber",
@@ -391,9 +427,9 @@
       "aspectRatio": "1:1",
       "focalPoint": "50% 50%",
       "displayOrder": 21,
-      "sourceStatus": "placeholder",
-      "width": 1000,
-      "height": 1000,
+      "sourceStatus": "original",
+      "width": 1280,
+      "height": 2679,
       "createdAt": "2026-12-07T10:00:00.000Z"
     },
     {
@@ -401,7 +437,7 @@
       "fileName": "teak-grain-macro.webp",
       "url": "https://manrgtqcjxjozliwfqve.supabase.co/storage/v1/object/public/media/site/timber/teak-grain-macro.webp",
       "title": "Teak Grain Macro",
-      "description": "Detailed close-up of natural golden-brown teakwood grain.",
+      "description": "Source: Wikimedia Commons — File:Balsa Wood Texture.jpg",
       "caption": "Wood Grain Macro Inspection (Illustrative)",
       "altText": "Macro close-up of natural golden-brown teakwood grain texture",
       "category": "timber",
@@ -409,9 +445,9 @@
       "aspectRatio": "16:9",
       "focalPoint": "50% 50%",
       "displayOrder": 22,
-      "sourceStatus": "placeholder",
-      "width": 1600,
-      "height": 900,
+      "sourceStatus": "original",
+      "width": 1280,
+      "height": 1280,
       "createdAt": "2026-12-07T10:00:00.000Z"
     },
     {
@@ -419,7 +455,7 @@
       "fileName": "planks-stack.webp",
       "url": "https://manrgtqcjxjozliwfqve.supabase.co/storage/v1/object/public/media/site/timber/planks-stack.webp",
       "title": "Wooden Planks (Sawn Sizes)",
-      "description": "Smooth, even sawn sizes, ready for carpentry and furniture.",
+      "description": "Source: Wikimedia Commons — File:Timber stacked in sawmill yard (21313837969).jpg",
       "caption": "Sawn Timber Planks (Illustrative)",
       "altText": "Precision-sawn hardwood wooden planks stacked neatly",
       "category": "timber",
@@ -427,9 +463,9 @@
       "aspectRatio": "16:9",
       "focalPoint": "50% 50%",
       "displayOrder": 23,
-      "sourceStatus": "placeholder",
-      "width": 1600,
-      "height": 900,
+      "sourceStatus": "original",
+      "width": 1280,
+      "height": 938,
       "createdAt": "2026-12-07T10:00:00.000Z"
     },
     {
@@ -437,7 +473,7 @@
       "fileName": "shuttering-sheets.webp",
       "url": "https://manrgtqcjxjozliwfqve.supabase.co/storage/v1/object/public/media/site/construction/shuttering-sheets.webp",
       "title": "Shuttering Sheets",
-      "description": "Smooth, reusable sheets for concrete formwork.",
+      "description": "Source: Wikimedia Commons — File:Formwork for concrete stair.JPG",
       "caption": "Shuttering Sheets (Illustrative)",
       "altText": "Smooth reusable shuttering sheets for concrete formwork",
       "category": "construction",
@@ -445,9 +481,9 @@
       "aspectRatio": "1:1",
       "focalPoint": "50% 50%",
       "displayOrder": 24,
-      "sourceStatus": "placeholder",
-      "width": 1000,
-      "height": 1000,
+      "sourceStatus": "original",
+      "width": 1280,
+      "height": 960,
       "createdAt": "2026-12-07T10:00:00.000Z"
     },
     {
@@ -455,7 +491,7 @@
       "fileName": "construction-jack.webp",
       "url": "https://manrgtqcjxjozliwfqve.supabase.co/storage/v1/object/public/media/site/construction/construction-jack.webp",
       "title": "Construction Jack",
-      "description": "Adjustable support for slabs and beams.",
+      "description": "Source: Wikimedia Commons — File:Propping up the banks - geograph.org.uk - 7996303.jpg",
       "caption": "Jack (Illustrative)",
       "altText": "Adjustable steel construction prop jacks for slabs and beams",
       "category": "construction",
@@ -463,9 +499,9 @@
       "aspectRatio": "1:1",
       "focalPoint": "50% 50%",
       "displayOrder": 25,
-      "sourceStatus": "placeholder",
-      "width": 1000,
-      "height": 1000,
+      "sourceStatus": "original",
+      "width": 1280,
+      "height": 960,
       "createdAt": "2026-12-07T10:00:00.000Z"
     },
     {
@@ -473,7 +509,7 @@
       "fileName": "aero-span.webp",
       "url": "https://manrgtqcjxjozliwfqve.supabase.co/storage/v1/object/public/media/site/construction/aero-span.webp",
       "title": "Aero Span",
-      "description": "Strong, lightweight support for formwork.",
+      "description": "Source: Wikimedia Commons — File:Suspended-slab-formwork.jpg",
       "caption": "Aero Span (Illustrative)",
       "altText": "Telescopic Aero Span formwork support beams",
       "category": "construction",
@@ -481,9 +517,9 @@
       "aspectRatio": "1:1",
       "focalPoint": "50% 50%",
       "displayOrder": 26,
-      "sourceStatus": "placeholder",
-      "width": 1000,
-      "height": 1000,
+      "sourceStatus": "original",
+      "width": 1200,
+      "height": 900,
       "createdAt": "2026-12-07T10:00:00.000Z"
     },
     {
@@ -491,7 +527,7 @@
       "fileName": "h-frame-scaffolding.webp",
       "url": "https://manrgtqcjxjozliwfqve.supabase.co/storage/v1/object/public/media/site/construction/h-frame-scaffolding.webp",
       "title": "H Frame Scaffolding",
-      "description": "Stable, sturdy frames for safe site access.",
+      "description": "Source: Wikimedia Commons — File:Ironbank Structure & Scaffolding 02.jpg",
       "caption": "H Frame Scaffolding (Illustrative)",
       "altText": "Sturdy steel H frame scaffolding units",
       "category": "construction",
@@ -499,9 +535,9 @@
       "aspectRatio": "1:1",
       "focalPoint": "50% 50%",
       "displayOrder": 27,
-      "sourceStatus": "placeholder",
-      "width": 1000,
-      "height": 1000,
+      "sourceStatus": "original",
+      "width": 1280,
+      "height": 960,
       "createdAt": "2026-12-07T10:00:00.000Z"
     },
     {
@@ -509,7 +545,7 @@
       "fileName": "c-clamps.webp",
       "url": "https://manrgtqcjxjozliwfqve.supabase.co/storage/v1/object/public/media/site/construction/c-clamps.webp",
       "title": "C Clamps (Shikanja)",
-      "description": "Firm grip for formwork and fixing.",
+      "description": "Source: Wikimedia Commons — File:Clamps.jpg",
       "caption": "C Clamps / Shikanja (Illustrative)",
       "altText": "Forged steel C clamps (shikanja) for formwork and fixing",
       "category": "construction",
@@ -517,9 +553,9 @@
       "aspectRatio": "1:1",
       "focalPoint": "50% 50%",
       "displayOrder": 28,
-      "sourceStatus": "placeholder",
-      "width": 1000,
-      "height": 1000,
+      "sourceStatus": "original",
+      "width": 1280,
+      "height": 1031,
       "createdAt": "2026-12-07T10:00:00.000Z"
     },
     {
@@ -527,7 +563,7 @@
       "fileName": "shuttering-plywood.webp",
       "url": "https://manrgtqcjxjozliwfqve.supabase.co/storage/v1/object/public/media/site/construction/shuttering-plywood.webp",
       "title": "Shuttering Plywood (8x4)",
-      "description": "Durable, water-resistant 8x4 standard shuttering plywood.",
+      "description": "Source: Wikimedia Commons — File:Sandakan Sabah Plywood-Factory-35b.jpg",
       "caption": "8x4 Shuttering Plywood (Illustrative)",
       "altText": "Stack of 8x4 water-resistant shuttering plywood sheets",
       "category": "construction",
@@ -535,9 +571,9 @@
       "aspectRatio": "16:9",
       "focalPoint": "50% 50%",
       "displayOrder": 29,
-      "sourceStatus": "placeholder",
-      "width": 1600,
-      "height": 900,
+      "sourceStatus": "original",
+      "width": 1280,
+      "height": 775,
       "createdAt": "2026-12-07T10:00:00.000Z"
     },
     {
@@ -545,7 +581,7 @@
       "fileName": "readyboards.webp",
       "url": "https://manrgtqcjxjozliwfqve.supabase.co/storage/v1/object/public/media/site/construction/readyboards.webp",
       "title": "Readyboards (30 kg & 34 kg)",
-      "description": "Pre-finished boards available in 30 kg and 34 kg.",
+      "description": "Source: Wikimedia Commons - File:Plywood.jpg",
       "caption": "Pre-finished Readyboards (Illustrative)",
       "altText": "Pre-finished wooden readyboards in calibrated edges",
       "category": "construction",
@@ -553,9 +589,9 @@
       "aspectRatio": "16:9",
       "focalPoint": "50% 50%",
       "displayOrder": 30,
-      "sourceStatus": "placeholder",
-      "width": 1600,
-      "height": 900,
+      "sourceStatus": "original",
+      "width": 1280,
+      "height": 958,
       "createdAt": "2026-12-07T10:00:00.000Z"
     },
     {
@@ -563,7 +599,7 @@
       "fileName": "about-sawmill.webp",
       "url": "https://manrgtqcjxjozliwfqve.supabase.co/storage/v1/object/public/media/site/editorial/about-sawmill.webp",
       "title": "Mysuru Timber & Sawmill Craftsmanship",
-      "description": "Traditional craftsmanship combined with modern sawmill services.",
+      "description": "Source: Wikimedia Commons — File:Meadow river lumber mill.jpg",
       "caption": "About Us — Illustrative Sawmill Visual",
       "altText": "Clean sawmill interior with stacked hardwood logs and sawn beams",
       "category": "editorial",
@@ -571,9 +607,9 @@
       "aspectRatio": "16:9",
       "focalPoint": "50% 50%",
       "displayOrder": 31,
-      "sourceStatus": "placeholder",
-      "width": 1600,
-      "height": 900,
+      "sourceStatus": "original",
+      "width": 1280,
+      "height": 920,
       "createdAt": "2026-12-07T10:00:00.000Z"
     },
     {
@@ -581,7 +617,7 @@
       "fileName": "contact-timber.webp",
       "url": "https://manrgtqcjxjozliwfqve.supabase.co/storage/v1/object/public/media/site/editorial/contact-timber.webp",
       "title": "Timber Material Samples",
-      "description": "Assorted hardwood timber sample blocks.",
+      "description": "Source: Wikimedia Commons — File:Foxley Wood - geograph.org.uk - 1041745.jpg",
       "caption": "Contact Us — Material Library",
       "altText": "Assorted precision-cut hardwood timber sample blocks",
       "category": "editorial",
@@ -589,9 +625,9 @@
       "aspectRatio": "3:4",
       "focalPoint": "50% 50%",
       "displayOrder": 32,
-      "sourceStatus": "placeholder",
-      "width": 900,
-      "height": 1200,
+      "sourceStatus": "original",
+      "width": 640,
+      "height": 480,
       "createdAt": "2026-12-07T10:00:00.000Z"
     },
     {
@@ -599,7 +635,7 @@
       "fileName": "blog-choose-timber.webp",
       "url": "https://manrgtqcjxjozliwfqve.supabase.co/storage/v1/object/public/media/site/editorial/blog-choose-timber.webp",
       "title": "How to Choose the Right Timber Cover",
-      "description": "Cover visual for How to Choose the Right Timber for Your Home.",
+      "description": "Source: Wikimedia Commons — File:Men trimming edge of a plank. (19762109818).jpg",
       "caption": "Blog Guide 01",
       "altText": "Architectural blueprint and timber sample planks on a workbench",
       "category": "blog",
@@ -607,9 +643,9 @@
       "aspectRatio": "16:9",
       "focalPoint": "50% 50%",
       "displayOrder": 33,
-      "sourceStatus": "placeholder",
-      "width": 1600,
-      "height": 900,
+      "sourceStatus": "original",
+      "width": 1280,
+      "height": 1002,
       "createdAt": "2026-12-07T10:00:00.000Z"
     },
     {
@@ -617,7 +653,7 @@
       "fileName": "blog-teak-vs-others.webp",
       "url": "https://manrgtqcjxjozliwfqve.supabase.co/storage/v1/object/public/media/site/editorial/blog-teak-vs-others.webp",
       "title": "Teak vs. Other Woods Cover",
-      "description": "Cover visual for Teak vs. Other Woods: Whats Best for Furniture?.",
+      "description": "Source: Wikimedia Commons — File:Oldest Wood Found in Elmina Castle.jpg",
       "caption": "Blog Guide 02",
       "altText": "Side-by-side comparison of teak, mahogany, and silverwood planks",
       "category": "blog",
@@ -625,9 +661,9 @@
       "aspectRatio": "16:9",
       "focalPoint": "50% 50%",
       "displayOrder": 34,
-      "sourceStatus": "placeholder",
-      "width": 1600,
-      "height": 900,
+      "sourceStatus": "original",
+      "width": 1280,
+      "height": 853,
       "createdAt": "2026-12-07T10:00:00.000Z"
     },
     {
@@ -635,7 +671,7 @@
       "fileName": "blog-care-furniture.webp",
       "url": "https://manrgtqcjxjozliwfqve.supabase.co/storage/v1/object/public/media/site/editorial/blog-care-furniture.webp",
       "title": "Caring for Wooden Furniture Cover",
-      "description": "Cover visual for Caring for Wooden Furniture: Simple Tips.",
+      "description": "Source: Wikimedia Commons — File:Opulent Dining Room with Antique Furniture and Crystal Chandelier (55245885215).jpg",
       "caption": "Blog Guide 03",
       "altText": "Soft cotton cloth and natural wood oil beside a glowing teakwood table",
       "category": "blog",
@@ -643,9 +679,9 @@
       "aspectRatio": "16:9",
       "focalPoint": "50% 50%",
       "displayOrder": 35,
-      "sourceStatus": "placeholder",
-      "width": 1600,
-      "height": 900,
+      "sourceStatus": "original",
+      "width": 1280,
+      "height": 1920,
       "createdAt": "2026-12-07T10:00:00.000Z"
     }
   ],
@@ -740,7 +776,7 @@
       "displayOrder": 3,
       "isVisible": true,
       "backgroundToken": "pebble-beige",
-      "updatedAt": "2026-12-07T10:00:00.000Z",
+      "updatedAt": "2026-12-08T14:04:30.472Z",
       "draft": {
         "eyebrow": "GET INSPIRED",
         "heading": "Wood for every space in your life.",
@@ -749,7 +785,11 @@
             "id": "insp-1",
             "title": "Doors & Windows",
             "description": "Strong and elegant wooden frames designed for lasting durability.",
-            "mediaId": "space-doors-windows"
+            "mediaId": "media-1796662126587-r77w",
+            "galleryMediaIds": [
+              "media-1796662126587-r77w",
+              "media-1796738667467-i8i3"
+            ]
           },
           {
             "id": "insp-2",
@@ -779,7 +819,11 @@
             "id": "insp-1",
             "title": "Doors & Windows",
             "description": "Strong and elegant wooden frames designed for lasting durability.",
-            "mediaId": "space-doors-windows"
+            "mediaId": "media-1796662126587-r77w",
+            "galleryMediaIds": [
+              "media-1796662126587-r77w",
+              "media-1796738667467-i8i3"
+            ]
           },
           {
             "id": "insp-2",
@@ -1065,7 +1109,8 @@
       ],
       "mediaIds": [
         "timber-teakwood",
-        "timber-grain-macro"
+        "timber-grain-macro",
+        "space-doors-windows"
       ],
       "featuredMediaId": "timber-teakwood",
       "isAvailable": true,
@@ -1301,7 +1346,8 @@
       ],
       "mediaIds": [
         "timber-planks-stack",
-        "timber-teakwood"
+        "timber-teakwood",
+        "space-sofa-dining"
       ],
       "featuredMediaId": "timber-planks-stack",
       "isAvailable": true,
@@ -2232,11 +2278,331 @@
     "animationSpeed": "balanced",
     "heroPosterMediaId": "hero-main",
     "mobileHeroMediaId": "hero-main",
-    "heroVideoUrl": "",
+    "heroVideoUrl": "https://manrgtqcjxjozliwfqve.supabase.co/storage/v1/object/public/media/hero-videos/edit-1796737480847.mp4",
     "promotionalBanner": "",
     "footerNote": "Rooted in Mysuru. Connecting Across India."
   },
   "revisions": [
+    {
+      "id": "rev-1796738670472-7ua6v",
+      "entityType": "section",
+      "entityId": "home-inspired",
+      "label": "Published: Get Inspired",
+      "snapshot": {
+        "id": "home-inspired",
+        "pageId": "home",
+        "sectionKey": "get-inspired",
+        "label": "Get Inspired",
+        "displayOrder": 3,
+        "isVisible": true,
+        "backgroundToken": "pebble-beige",
+        "updatedAt": "2026-12-08T14:04:10.862Z",
+        "draft": {
+          "eyebrow": "GET INSPIRED",
+          "heading": "Wood for every space in your life.",
+          "items": [
+            {
+              "id": "insp-1",
+              "title": "Doors & Windows",
+              "description": "Strong and elegant wooden frames designed for lasting durability.",
+              "mediaId": "media-1796662126587-r77w",
+              "galleryMediaIds": [
+                "media-1796662126587-r77w"
+              ]
+            },
+            {
+              "id": "insp-2",
+              "title": "Sofa & Dining Table",
+              "description": "Quality timber for stylish, sturdy and comfortable furniture.",
+              "mediaId": "space-sofa-dining"
+            },
+            {
+              "id": "insp-3",
+              "title": "Stairs & Swings",
+              "description": "Durable wood that combines strength, safety and timeless charm.",
+              "mediaId": "space-stairs-swings"
+            },
+            {
+              "id": "insp-4",
+              "title": "Bedroom & Wardrobes",
+              "description": "Beds, wardrobes and frames built to last",
+              "mediaId": "space-bedroom-wardrobes"
+            }
+          ]
+        },
+        "published": {
+          "eyebrow": "GET INSPIRED",
+          "heading": "Wood for every space in your life.",
+          "items": [
+            {
+              "id": "insp-1",
+              "title": "Doors & Windows",
+              "description": "Strong and elegant wooden frames designed for lasting durability.",
+              "mediaId": "media-1796662126587-r77w",
+              "galleryMediaIds": [
+                "media-1796662126587-r77w"
+              ]
+            },
+            {
+              "id": "insp-2",
+              "title": "Sofa & Dining Table",
+              "description": "Quality timber for stylish, sturdy and comfortable furniture.",
+              "mediaId": "space-sofa-dining"
+            },
+            {
+              "id": "insp-3",
+              "title": "Stairs & Swings",
+              "description": "Durable wood that combines strength, safety and timeless charm.",
+              "mediaId": "space-stairs-swings"
+            },
+            {
+              "id": "insp-4",
+              "title": "Bedroom & Wardrobes",
+              "description": "Beds, wardrobes and frames built to last",
+              "mediaId": "space-bedroom-wardrobes"
+            }
+          ]
+        }
+      },
+      "createdAt": "2026-12-08T14:04:30.472Z"
+    },
+    {
+      "id": "rev-1796738650862-zbnvi",
+      "entityType": "section",
+      "entityId": "home-inspired",
+      "label": "Published: Get Inspired",
+      "snapshot": {
+        "id": "home-inspired",
+        "pageId": "home",
+        "sectionKey": "get-inspired",
+        "label": "Get Inspired",
+        "displayOrder": 3,
+        "isVisible": true,
+        "backgroundToken": "pebble-beige",
+        "updatedAt": "2026-12-08T14:04:01.704Z",
+        "draft": {
+          "eyebrow": "GET INSPIRED",
+          "heading": "Wood for every space in your life.",
+          "items": [
+            {
+              "id": "insp-1",
+              "title": "Doors & Windows",
+              "description": "Strong and elegant wooden frames designed for lasting durability.",
+              "mediaId": "media-1796662126587-r77w",
+              "galleryMediaIds": [
+                "media-1796662126587-r77w"
+              ]
+            },
+            {
+              "id": "insp-2",
+              "title": "Sofa & Dining Table",
+              "description": "Quality timber for stylish, sturdy and comfortable furniture.",
+              "mediaId": "space-sofa-dining"
+            },
+            {
+              "id": "insp-3",
+              "title": "Stairs & Swings",
+              "description": "Durable wood that combines strength, safety and timeless charm.",
+              "mediaId": "space-stairs-swings"
+            },
+            {
+              "id": "insp-4",
+              "title": "Bedroom & Wardrobes",
+              "description": "Beds, wardrobes and frames built to last",
+              "mediaId": "space-bedroom-wardrobes"
+            }
+          ]
+        },
+        "published": {
+          "eyebrow": "GET INSPIRED",
+          "heading": "Wood for every space in your life.",
+          "items": [
+            {
+              "id": "insp-1",
+              "title": "Doors & Windows",
+              "description": "Strong and elegant wooden frames designed for lasting durability.",
+              "mediaId": "media-1796662126587-r77w",
+              "galleryMediaIds": [
+                "media-1796662126587-r77w"
+              ]
+            },
+            {
+              "id": "insp-2",
+              "title": "Sofa & Dining Table",
+              "description": "Quality timber for stylish, sturdy and comfortable furniture.",
+              "mediaId": "space-sofa-dining"
+            },
+            {
+              "id": "insp-3",
+              "title": "Stairs & Swings",
+              "description": "Durable wood that combines strength, safety and timeless charm.",
+              "mediaId": "space-stairs-swings"
+            },
+            {
+              "id": "insp-4",
+              "title": "Bedroom & Wardrobes",
+              "description": "Beds, wardrobes and frames built to last",
+              "mediaId": "space-bedroom-wardrobes"
+            }
+          ]
+        }
+      },
+      "createdAt": "2026-12-08T14:04:10.862Z"
+    },
+    {
+      "id": "rev-1796738641704-jq4rj",
+      "entityType": "section",
+      "entityId": "home-inspired",
+      "label": "Published: Get Inspired",
+      "snapshot": {
+        "id": "home-inspired",
+        "pageId": "home",
+        "sectionKey": "get-inspired",
+        "label": "Get Inspired",
+        "displayOrder": 3,
+        "isVisible": true,
+        "backgroundToken": "pebble-beige",
+        "updatedAt": "2026-12-08T14:01:11.864Z",
+        "draft": {
+          "eyebrow": "GET INSPIRED",
+          "heading": "Wood for every space in your life.",
+          "items": [
+            {
+              "id": "insp-1",
+              "title": "Doors & Windows",
+              "description": "Strong and elegant wooden frames designed for lasting durability.",
+              "mediaId": "media-1796662126587-r77w"
+            },
+            {
+              "id": "insp-2",
+              "title": "Sofa & Dining Table",
+              "description": "Quality timber for stylish, sturdy and comfortable furniture.",
+              "mediaId": "space-sofa-dining"
+            },
+            {
+              "id": "insp-3",
+              "title": "Stairs & Swings",
+              "description": "Durable wood that combines strength, safety and timeless charm.",
+              "mediaId": "space-stairs-swings"
+            },
+            {
+              "id": "insp-4",
+              "title": "Bedroom & Wardrobes",
+              "description": "Beds, wardrobes and frames built to last",
+              "mediaId": "space-bedroom-wardrobes"
+            }
+          ]
+        },
+        "published": {
+          "eyebrow": "GET INSPIRED",
+          "heading": "Wood for every space in your life.",
+          "items": [
+            {
+              "id": "insp-1",
+              "title": "Doors & Windows",
+              "description": "Strong and elegant wooden frames designed for lasting durability.",
+              "mediaId": "media-1796662126587-r77w"
+            },
+            {
+              "id": "insp-2",
+              "title": "Sofa & Dining Table",
+              "description": "Quality timber for stylish, sturdy and comfortable furniture.",
+              "mediaId": "space-sofa-dining"
+            },
+            {
+              "id": "insp-3",
+              "title": "Stairs & Swings",
+              "description": "Durable wood that combines strength, safety and timeless charm.",
+              "mediaId": "space-stairs-swings"
+            },
+            {
+              "id": "insp-4",
+              "title": "Bedroom & Wardrobes",
+              "description": "Beds, wardrobes and frames built to last",
+              "mediaId": "space-bedroom-wardrobes"
+            }
+          ]
+        }
+      },
+      "createdAt": "2026-12-08T14:04:01.704Z"
+    },
+    {
+      "id": "rev-1796738471864-30g46",
+      "entityType": "section",
+      "entityId": "home-inspired",
+      "label": "Published: Get Inspired",
+      "snapshot": {
+        "id": "home-inspired",
+        "pageId": "home",
+        "sectionKey": "get-inspired",
+        "label": "Get Inspired",
+        "displayOrder": 3,
+        "isVisible": true,
+        "backgroundToken": "pebble-beige",
+        "updatedAt": "2026-12-07T10:00:00.000Z",
+        "draft": {
+          "eyebrow": "GET INSPIRED",
+          "heading": "Wood for every space in your life.",
+          "items": [
+            {
+              "id": "insp-1",
+              "title": "Doors & Windows",
+              "description": "Strong and elegant wooden frames designed for lasting durability.",
+              "mediaId": "space-doors-windows"
+            },
+            {
+              "id": "insp-2",
+              "title": "Sofa & Dining Table",
+              "description": "Quality timber for stylish, sturdy and comfortable furniture.",
+              "mediaId": "space-sofa-dining"
+            },
+            {
+              "id": "insp-3",
+              "title": "Stairs & Swings",
+              "description": "Durable wood that combines strength, safety and timeless charm.",
+              "mediaId": "space-stairs-swings"
+            },
+            {
+              "id": "insp-4",
+              "title": "Bedroom & Wardrobes",
+              "description": "Beds, wardrobes and frames built to last",
+              "mediaId": "space-bedroom-wardrobes"
+            }
+          ]
+        },
+        "published": {
+          "eyebrow": "GET INSPIRED",
+          "heading": "Wood for every space in your life.",
+          "items": [
+            {
+              "id": "insp-1",
+              "title": "Doors & Windows",
+              "description": "Strong and elegant wooden frames designed for lasting durability.",
+              "mediaId": "space-doors-windows"
+            },
+            {
+              "id": "insp-2",
+              "title": "Sofa & Dining Table",
+              "description": "Quality timber for stylish, sturdy and comfortable furniture.",
+              "mediaId": "space-sofa-dining"
+            },
+            {
+              "id": "insp-3",
+              "title": "Stairs & Swings",
+              "description": "Durable wood that combines strength, safety and timeless charm.",
+              "mediaId": "space-stairs-swings"
+            },
+            {
+              "id": "insp-4",
+              "title": "Bedroom & Wardrobes",
+              "description": "Beds, wardrobes and frames built to last",
+              "mediaId": "space-bedroom-wardrobes"
+            }
+          ]
+        }
+      },
+      "createdAt": "2026-12-08T14:01:11.864Z"
+    },
     {
       "id": "rev-1796670056462-yyvoo",
       "entityType": "section",

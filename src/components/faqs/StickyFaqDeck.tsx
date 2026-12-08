@@ -1,118 +1,132 @@
 'use client';
 
-import { useRef, useState } from 'react';
-import {
-  motion,
-  useScroll,
-  useTransform,
-  useMotionValueEvent,
-  AnimatePresence,
-  type MotionValue,
-} from 'motion/react';
+import { useEffect, useRef, useState } from 'react';
+import { motion, AnimatePresence } from 'motion/react';
 import type { FaqItem } from '@/lib/cms/types';
-
-function StickyFaqCard({
-  faq,
-  index,
-  total,
-  isActive,
-  onSelect,
-  progress,
-}: {
-  faq: FaqItem;
-  index: number;
-  total: number;
-  isActive: boolean;
-  onSelect: () => void;
-  progress: MotionValue<number>;
-}) {
-  const rangeStart = total > 1 ? index / total : 0;
-  const targetScale = 1 - Math.min(0.05, (total - 1 - index) * 0.015);
-  const scale = useTransform(progress, [rangeStart, 1], [1, targetScale]);
-
-  return (
-    <div
-      className="sticky"
-      style={{
-        top: `calc(6rem + ${Math.min(index, 5) * 1.5}rem)`,
-        zIndex: index + 1,
-      }}
-    >
-      <motion.article
-        style={{ scale }}
-        onClick={onSelect}
-        className={`origin-top cursor-pointer rounded-2xl border p-10 sm:p-14 min-h-[18rem] sm:min-h-[22rem] flex flex-col justify-center transition-all duration-500 ${
-          isActive
-            ? 'bg-[#222222] border-[#D99455]/70 shadow-[0_24px_56px_-14px_rgba(34,34,34,0.58)]'
-            : 'bg-[#3D382B] border-[#C1BCAC]/15 shadow-md hover:bg-[#494331]'
-        }`}
-      >
-        <div className="flex items-baseline gap-5">
-          <span
-            className={`text-sm font-semibold tracking-[0.22em] shrink-0 transition-colors duration-300 ${
-              isActive ? 'text-[#C1BCAC]' : 'text-[#C1BCAC]/50'
-            }`}
-          >
-            {String(index + 1).padStart(2, '0')}
-          </span>
-          <h3
-            className={`font-display text-3xl sm:text-5xl leading-tight transition-colors duration-300 ${
-              isActive ? 'text-[#E09F5A]' : 'text-[#E09F5A]/55'
-            }`}
-          >
-            {faq.question}
-          </h3>
-        </div>
-
-        <AnimatePresence initial={false}>
-          {isActive && (
-            <motion.div
-              key="answer"
-              initial={{ height: 0, opacity: 0, y: 10 }}
-              animate={{ height: 'auto', opacity: 1, y: 0 }}
-              exit={{ height: 0, opacity: 0, y: -4 }}
-              transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-              className="overflow-hidden"
-            >
-              <p className="mt-7 pt-7 pl-9 pr-4 text-base sm:text-xl text-[#DCE0D9]/92 leading-relaxed border-t border-[#DCE0D9]/15">
-                {faq.answer}
-              </p>
-            </motion.div>
-          )}
-        </AnimatePresence>
-      </motion.article>
-    </div>
-  );
-}
 
 export function StickyFaqDeck({ faqs }: { faqs: FaqItem[] }) {
   const containerRef = useRef<HTMLDivElement>(null);
-  const [activeIndex, setActiveIndex] = useState(0);
+  const [revealedIds, setRevealedIds] = useState<Set<string>>(() => new Set());
 
-  const { scrollYProgress } = useScroll({
-    target: containerRef,
-    offset: ['start 65%', 'end 75%'],
-  });
+  useEffect(() => {
+    let lastY = window.scrollY;
 
-  useMotionValueEvent(scrollYProgress, 'change', (latest) => {
-    if (faqs.length === 0) return;
-    const next = Math.min(faqs.length - 1, Math.max(0, Math.floor(latest * faqs.length)));
-    setActiveIndex(next);
-  });
+    const updateRevealed = () => {
+      const container = containerRef.current;
+      if (!container) return;
+      const currentY = window.scrollY;
+      const scrollingUp = currentY < lastY;
+      lastY = currentY;
+
+      const cards = Array.from(container.querySelectorAll<HTMLElement>('[data-faq-id]'));
+      const openThreshold = window.innerHeight * 0.72;
+      const closeThreshold = window.innerHeight * 0.58;
+      const atBottom =
+        currentY + window.innerHeight >= document.documentElement.scrollHeight - 40;
+
+      setRevealedIds((prev) => {
+        const next = new Set(prev);
+        let changed = false;
+        for (const card of cards) {
+          const id = card.dataset.faqId;
+          if (!id) continue;
+          const rect = card.getBoundingClientRect();
+
+          if (scrollingUp) {
+            if (rect.top > closeThreshold && next.has(id)) {
+              next.delete(id);
+              changed = true;
+            }
+          } else {
+            if ((atBottom || rect.top <= openThreshold) && !next.has(id)) {
+              next.add(id);
+              changed = true;
+            }
+          }
+        }
+        return changed ? next : prev;
+      });
+    };
+
+    updateRevealed();
+    window.addEventListener('scroll', updateRevealed, { passive: true });
+    window.addEventListener('resize', updateRevealed, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', updateRevealed);
+      window.removeEventListener('resize', updateRevealed);
+    };
+  }, [faqs]);
+
+  const toggleCard = (id: string) => {
+    setRevealedIds((prev) => {
+      const next = new Set(prev);
+      if (next.has(id)) next.delete(id);
+      else next.add(id);
+      return next;
+    });
+  };
 
   return (
-    <div ref={containerRef} className="relative space-y-12 sm:space-y-16 pb-12">
-      {faqs.map((faq, idx) => (
-        <StickyFaqCard
-          key={faq.id}
-          faq={faq}
-          index={idx}
-          total={faqs.length}
-          isActive={activeIndex === idx}
-          onSelect={() => setActiveIndex(idx)}
-          progress={scrollYProgress}
-        />
-      ))}
+    <div ref={containerRef} className="relative space-y-6 pb-6">
+      {faqs.map((faq, idx) => {
+        const isRevealed = revealedIds.has(faq.id);
+        return (
+          <motion.article
+            key={faq.id}
+            data-faq-id={faq.id}
+            initial={{ opacity: 0.6, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.15 }}
+            transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+            onClick={() => toggleCard(faq.id)}
+            className={`cursor-pointer rounded-none border p-7 sm:p-10 transition-all duration-500 ${isRevealed
+              ? 'bg-[#222222] border-[#D99455]/55 shadow-[0_18px_42px_-16px_rgba(34,34,34,0.45)]'
+              : 'bg-[#EAECE7] border-[#494331]/15 shadow-sm hover:border-[#B87333]/40'
+              }`}
+          >
+            <div className="grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-8 items-start">
+              <div className="md:col-span-2 flex items-center gap-3">
+                <span
+                  className={`font-display text-3xl sm:text-4xl font-light transition-colors duration-300 ${isRevealed ? 'text-[#E09F5A]' : 'text-[#878472]'
+                    }`}
+                >
+                  {String(idx + 1).padStart(2, '0')}
+                </span>
+                <span
+                  className={`hidden md:block h-px flex-1 transition-colors duration-300 ${isRevealed ? 'bg-[#E09F5A]/45' : 'bg-[#494331]/15'
+                    }`}
+                />
+              </div>
+
+              <div className="md:col-span-10">
+                <h3
+                  className={`font-display text-2xl sm:text-4xl leading-snug transition-colors duration-300 ${isRevealed ? 'text-[#E09F5A]' : 'text-[#B87333]/80'
+                    }`}
+                >
+                  {faq.question}
+                </h3>
+
+                <AnimatePresence initial={false}>
+                  {isRevealed && (
+                    <motion.div
+                      key="answer"
+                      initial={{ height: 0, opacity: 0, y: 10 }}
+                      animate={{ height: 'auto', opacity: 1, y: 0 }}
+                      exit={{ height: 0, opacity: 0, y: -6 }}
+                      transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+                      className="overflow-hidden"
+                    >
+                      <p className="mt-5 pt-5 text-base sm:text-lg text-[#DCE0D9]/90 leading-relaxed border-t border-[#DCE0D9]/12">
+                        {faq.answer}
+                      </p>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+              </div>
+            </div>
+          </motion.article>
+        );
+      })}
     </div>
   );
 }

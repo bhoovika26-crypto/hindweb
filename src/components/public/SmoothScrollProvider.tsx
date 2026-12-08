@@ -26,7 +26,15 @@ export function SmoothScrollProvider({ children }: { children: React.ReactNode }
     gsap.ticker.add(tick);
     gsap.ticker.lagSmoothing(0);
 
+    // Keep Lenis & ScrollTrigger synced whenever dynamic accordions/FAQ cards change page height
+    const ro = new ResizeObserver(() => {
+      lenis.resize();
+      ScrollTrigger.refresh();
+    });
+    ro.observe(document.body);
+
     return () => {
+      ro.disconnect();
       gsap.ticker.remove(tick);
       lenis.destroy();
     };

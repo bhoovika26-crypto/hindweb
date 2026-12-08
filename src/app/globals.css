@@ -200,6 +200,7 @@ body {
     scrollbar-width: none;
     -ms-overflow-style: none;
   }
+
   html.has-wood-scrollbar::-webkit-scrollbar {
     display: none;
   }
@@ -213,4 +214,43 @@ body {
 .no-scrollbar {
   -ms-overflow-style: none;
   scrollbar-width: none;
+}
+
+/* Cinematic drifting forest fog layers */
+@keyframes fogDriftSlow {
+  0% {
+    transform: translate3d(-22%, 0, 0) scale(1.05);
+  }
+
+  50% {
+    transform: translate3d(18%, -3%, 0) scale(1.12);
+  }
+
+  100% {
+    transform: translate3d(-22%, 0, 0) scale(1.05);
+  }
+}
+
+@keyframes fogDriftReverse {
+  0% {
+    transform: translate3d(20%, 2%, 0) scale(1.08);
+  }
+
+  50% {
+    transform: translate3d(-18%, -3%, 0) scale(1.02);
+  }
+
+  100% {
+    transform: translate3d(20%, 2%, 0) scale(1.08);
+  }
+}
+
+.animate-fog-slow {
+  animation: fogDriftSlow 20s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-fog-reverse {
+  animation: fogDriftReverse 15s ease-in-out infinite;
+  will-change: transform;
 }

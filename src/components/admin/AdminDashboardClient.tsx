@@ -713,6 +713,99 @@ export function AdminDashboardClient({
                               }}
                               className="w-full rounded border border-[#494331]/20 bg-white px-2.5 py-1 text-xs"
                             />
+                            {item.mediaId !== undefined && (
+                              <div className="pt-2 border-t border-[#494331]/10 space-y-2">
+                                <div className="flex flex-wrap items-center justify-between gap-2">
+                                  <span className="text-[10px] font-semibold uppercase tracking-wider text-[#878472]">
+                                    Category Photos ({Array.from(new Set([item.mediaId, ...(item.galleryMediaIds || [])].filter(Boolean))).length})
+                                  </span>
+                                  <div className="flex flex-wrap gap-1.5">
+                                    <button
+                                      type="button"
+                                      onClick={() =>
+                                        openPhotoPicker(undefined, (newId) => {
+                                          const items = [...(activeSection.draft.items || [])];
+                                          const nextGallery = Array.from(
+                                            new Set([item.mediaId, ...(item.galleryMediaIds || []), newId].filter(Boolean) as string[])
+                                          );
+                                          items[idx] = { ...item, galleryMediaIds: nextGallery };
+                                          updateLocalSection({ ...activeSection, draft: { ...activeSection.draft, items } });
+                                        })
+                                      }
+                                      className="rounded border border-[#494331] text-[#494331] px-2 py-0.5 text-[10px] font-semibold"
+                                    >
+                                      + Add Photo
+                                    </button>
+                                    <label className="rounded bg-[#494331] text-[#DCE0D9] px-2 py-0.5 text-[10px] font-semibold cursor-pointer">
+                                      + Upload Multiple
+                                      <input
+                                        type="file"
+                                        multiple
+                                        accept="image/jpeg,image/png,image/webp,image/avif"
+                                        className="hidden"
+                                        onChange={async (e) => {
+                                          const files = e.target.files;
+                                          if (!files || files.length === 0) return;
+                                          setSaving(true);
+                                          try {
+                                            const fd = new FormData();
+                                            Array.from(files).forEach((f) => fd.append('files', f));
+                                            fd.append('category', 'spaces');
+                                            const res = await fetch('/api/media/upload', { method: 'POST', body: fd });
+                                            const data = await res.json();
+                                            if (!res.ok) {
+                                              showToast('err', data.error || 'Upload failed');
+                                              return;
+                                            }
+                                            const newIds = (data.uploaded as MediaAsset[]).map((u) => u.id);
+                                            setStore((prev) => ({
+                                              ...prev,
+                                              media: [...data.uploaded, ...prev.media],
+                                            }));
+                                            const items = [...(activeSection.draft.items || [])];
+                                            const nextGallery = Array.from(
+                                              new Set([item.mediaId, ...(item.galleryMediaIds || []), ...newIds].filter(Boolean) as string[])
+                                            );
+                                            items[idx] = { ...item, galleryMediaIds: nextGallery };
+                                            updateLocalSection({ ...activeSection, draft: { ...activeSection.draft, items } });
+                                            showToast('ok', `Added ${newIds.length} photo(s) to ${item.title}`);
+                                          } catch {
+                                            showToast('err', 'Upload failed');
+                                          } finally {
+                                            setSaving(false);
+                                          }
+                                        }}
+                                      />
+                                    </label>
+                                  </div>
+                                </div>
+                                <div className="flex flex-wrap gap-2">
+                                  {Array.from(new Set([item.mediaId, ...(item.galleryMediaIds || [])].filter(Boolean) as string[])).map((gId) => (
+                                    <div key={gId} className="relative group/thumb h-12 w-16 rounded overflow-hidden border border-[#494331]/25 bg-[#222222]">
+                                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                                      <img src={getMediaUrlById(gId)} alt="" className="h-full w-full object-cover" />
+                                      {gId !== item.mediaId && (
+                                        <button
+                                          type="button"
+                                          title="Remove photo"
+                                          onClick={() => {
+                                            const items = [...(activeSection.draft.items || [])];
+                                            items[idx] = {
+                                              ...item,
+                                              galleryMediaIds: (item.galleryMediaIds || []).filter((id) => id !== gId),
+                                            };
+                                            updateLocalSection({ ...activeSection, draft: { ...activeSection.draft, items } });
+                                          }}
+                                          className="absolute top-0.5 right-0.5 rounded bg-black/75 px-1 text-[9px] text-white opacity-0 group-hover/thumb:opacity-100 transition"
+                                        >
+                                          ×
+                                        </button>
+                                      )}
+                                    </div>
+                                  ))}
+                                </div>
+                              </div>
+                            )}
                           </div>
                         ))}
                       </div>
@@ -1189,31 +1282,145 @@ export function AdminDashboardClient({
                   />
                 </div>
 
-                <div className="flex flex-wrap items-center gap-6">
-                  <div className="flex items-center gap-3">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
-                      src={getMediaUrlById(editingProduct.featuredMediaId)}
-                      alt={editingProduct.name}
-                      className="h-14 w-20 object-cover rounded border border-[#494331]/20"
-                    />
-                    <button
-                      type="button"
-                      onClick={() =>
-                        openPhotoPicker(editingProduct.featuredMediaId, (newId) =>
-                          setEditingProduct({
-                            ...editingProduct,
-                            featuredMediaId: newId,
-                            mediaIds: Array.from(new Set([newId, ...editingProduct.mediaIds])),
-                          })
-                        )
-                      }
-                      className="rounded-full bg-[#494331] text-[#DCE0D9] px-4 py-1.5 text-xs"
-                    >
-                      Change Photo
-                    </button>
+                {/* Product Photo Gallery (Multiple Photos Supported) */}
+                <div className="rounded-sm border border-[#494331]/15 bg-[#DCE0D9]/55 p-4 space-y-3">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <div>
+                      <p className="text-xs font-semibold uppercase tracking-wider text-[#494331]">
+                        Product Photos ({editingProduct.mediaIds.length})
+                      </p>
+                      <p className="text-[11px] text-[#878472]">
+                        Add multiple photos to this product. The featured photo appears first.
+                      </p>
+                    </div>
+                    <div className="flex flex-wrap gap-2">
+                      <button
+                        type="button"
+                        onClick={() =>
+                          openPhotoPicker(undefined, (newId) =>
+                            setEditingProduct({
+                              ...editingProduct,
+                              featuredMediaId: editingProduct.featuredMediaId || newId,
+                              mediaIds: Array.from(new Set([...editingProduct.mediaIds, newId])),
+                            })
+                          )
+                        }
+                        className="rounded-full border border-[#494331] text-[#494331] px-3.5 py-1.5 text-xs font-semibold hover:bg-[#494331]/10"
+                      >
+                        + Add from Library
+                      </button>
+                      <label className="inline-flex items-center gap-1.5 rounded-full bg-[#494331] text-[#DCE0D9] px-3.5 py-1.5 text-xs font-semibold cursor-pointer hover:bg-[#222222]">
+                        <Upload className="h-3.5 w-3.5" />
+                        <span>Upload Multiple Photos</span>
+                        <input
+                          type="file"
+                          multiple
+                          accept="image/jpeg,image/png,image/webp,image/avif"
+                          className="hidden"
+                          onChange={async (e) => {
+                            const files = e.target.files;
+                            if (!files || files.length === 0) return;
+                            setSaving(true);
+                            try {
+                              const fd = new FormData();
+                              Array.from(files).forEach((f) => fd.append('files', f));
+                              fd.append('category', 'products');
+                              const res = await fetch('/api/media/upload', { method: 'POST', body: fd });
+                              const data = await res.json();
+                              if (!res.ok) {
+                                showToast('err', data.error || 'Upload failed');
+                                return;
+                              }
+                              const uploadedIds = (data.uploaded as MediaAsset[]).map((u) => u.id);
+                              setStore((prev) => ({
+                                ...prev,
+                                media: [...data.uploaded, ...prev.media],
+                              }));
+                              setEditingProduct((prev) =>
+                                prev
+                                  ? {
+                                      ...prev,
+                                      featuredMediaId: prev.featuredMediaId || uploadedIds[0],
+                                      mediaIds: Array.from(new Set([...prev.mediaIds, ...uploadedIds])),
+                                    }
+                                  : prev
+                              );
+                              showToast('ok', `Added ${uploadedIds.length} photo(s) to product`);
+                            } catch {
+                              showToast('err', 'Upload failed');
+                            } finally {
+                              setSaving(false);
+                            }
+                          }}
+                        />
+                      </label>
+                    </div>
                   </div>
 
+                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                    {editingProduct.mediaIds.map((mId) => {
+                      const isFeatured = mId === editingProduct.featuredMediaId;
+                      return (
+                        <div
+                          key={mId}
+                          className={`rounded-sm border overflow-hidden bg-white ${
+                            isFeatured ? 'border-[#494331] ring-2 ring-[#494331]/30' : 'border-[#494331]/20'
+                          }`}
+                        >
+                          <div className="aspect-[4/3] bg-[#222222] relative">
+                            {/* eslint-disable-next-line @next/next/no-img-element */}
+                            <img
+                              src={getMediaUrlById(mId)}
+                              alt=""
+                              className="h-full w-full object-cover"
+                            />
+                            {isFeatured && (
+                              <span className="absolute top-1.5 left-1.5 rounded bg-[#494331] px-1.5 py-0.5 text-[9px] uppercase tracking-wider text-[#DCE0D9]">
+                                Featured
+                              </span>
+                            )}
+                          </div>
+                          <div className="p-2 flex items-center justify-between gap-1 text-[10px]">
+                            {!isFeatured ? (
+                              <button
+                                type="button"
+                                onClick={() =>
+                                  setEditingProduct({ ...editingProduct, featuredMediaId: mId })
+                                }
+                                className="font-semibold text-[#494331] hover:underline"
+                              >
+                                Set Featured
+                              </button>
+                            ) : (
+                              <span className="text-[#878472]">Primary</span>
+                            )}
+                            {editingProduct.mediaIds.length > 1 && (
+                              <button
+                                type="button"
+                                onClick={() => {
+                                  const nextIds = editingProduct.mediaIds.filter((id) => id !== mId);
+                                  setEditingProduct({
+                                    ...editingProduct,
+                                    mediaIds: nextIds,
+                                    featuredMediaId:
+                                      editingProduct.featuredMediaId === mId
+                                        ? nextIds[0]
+                                        : editingProduct.featuredMediaId,
+                                  });
+                                }}
+                                className="text-red-800 hover:underline"
+                              >
+                                Remove
+                              </button>
+                            )}
+                          </div>
+                        </div>
+                      );
+                    })}
+                  </div>
+                </div>
+
+                <div className="flex flex-wrap items-center gap-6">
                   <label className="flex items-center gap-2 text-xs">
                     <input
                       type="checkbox"
@@ -1332,15 +1539,64 @@ export function AdminDashboardClient({
               </div>
               <div>
                 <p className="text-xs font-semibold uppercase tracking-wider text-[#494331] mb-2">
-                  Optional Hero Video URL
+                  Hero Video (.mp4 / .webm, max 50 MB)
                 </p>
+                <div className="flex flex-wrap items-center gap-2 mb-2">
+                  <label className="inline-flex items-center gap-1.5 rounded-full bg-[#494331] text-[#DCE0D9] px-4 py-1.5 text-xs cursor-pointer hover:bg-[#222222]">
+                    <Upload className="h-3.5 w-3.5" />
+                    <span>Upload Hero Video</span>
+                    <input
+                      type="file"
+                      accept="video/mp4,video/webm"
+                      className="hidden"
+                      onChange={async (e) => {
+                        const file = e.target.files?.[0];
+                        if (!file) return;
+                        setSaving(true);
+                        try {
+                          const fd = new FormData();
+                          fd.append('video', file);
+                          const res = await fetch('/api/media/upload-video', { method: 'POST', body: fd });
+                          const data = await res.json();
+                          if (!res.ok) {
+                            showToast('err', data.error || 'Video upload failed');
+                            return;
+                          }
+                          setStore((prev) => ({
+                            ...prev,
+                            appearance: { ...prev.appearance, heroVideoUrl: data.videoUrl },
+                          }));
+                          showToast('ok', 'Hero video uploaded to Supabase & published live!');
+                        } catch {
+                          showToast('err', 'Video upload failed');
+                        } finally {
+                          setSaving(false);
+                        }
+                      }}
+                    />
+                  </label>
+                  {store.appearance.heroVideoUrl && (
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setStore((prev) => ({
+                          ...prev,
+                          appearance: { ...prev.appearance, heroVideoUrl: '' },
+                        }))
+                      }
+                      className="text-xs text-red-800 underline"
+                    >
+                      Remove Video
+                    </button>
+                  )}
+                </div>
                 <input
                   type="url"
                   value={store.appearance.heroVideoUrl}
                   onChange={(e) =>
                     setStore((prev) => ({ ...prev, appearance: { ...prev.appearance, heroVideoUrl: e.target.value } }))
                   }
-                  placeholder="https://.../hero.mp4"
+                  placeholder="Or paste MP4/WebM URL..."
                   className="w-full rounded border border-[#494331]/25 bg-white px-3 py-2 text-xs"
                 />
               </div>

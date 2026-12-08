@@ -27,14 +27,29 @@ export function getSupabaseAdmin(): SupabaseClient | null {
 export async function ensureMediaBucket(sb: SupabaseClient, bucketName = 'media'): Promise<void> {
   const { data: buckets } = await sb.storage.listBuckets();
   const exists = buckets?.some((b) => b.name === bucketName);
+  const allowedMimeTypes = [
+    'image/jpeg',
+    'image/png',
+    'image/webp',
+    'image/avif',
+    'application/pdf',
+    'video/mp4',
+    'video/webm',
+  ];
   if (!exists) {
     const { error } = await sb.storage.createBucket(bucketName, {
       public: true,
-      fileSizeLimit: 15 * 1024 * 1024,
-      allowedMimeTypes: ['image/jpeg', 'image/png', 'image/webp', 'image/avif', 'application/pdf'],
+      fileSizeLimit: 50 * 1024 * 1024,
+      allowedMimeTypes,
     });
     if (error && !error.message.toLowerCase().includes('already exists')) {
       throw error;
     }
+  } else {
+    await sb.storage.updateBucket(bucketName, {
+      public: true,
+      fileSizeLimit: 50 * 1024 * 1024,
+      allowedMimeTypes,
+    });
   }
 }
