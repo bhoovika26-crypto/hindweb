@@ -1,0 +1,9 @@
+{
+  "email": "bskoushik30@gmail.com",
+  "fullName": "koushik",
+  "role": "super_admin",
+  "passwordHash": "2f694faf3b571923c7b7db8e7c3e4c7d03bf24752e502462e6393f1f946441cc649c829b6bef8f2c3320a39aadfd39c34ab0ec9697854bf3a312181b0735e139",
+  "salt": "ca12b611c077ad9016d2be4184cd798f",
+  "sessionSecret": "532f0eb8f565950957763d6f1f3709faf3acad04ea9534c100657a6ef37fe161",
+  "createdAt": "2026-12-07T16:44:05.887Z"
+}

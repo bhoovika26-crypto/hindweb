@@ -1,0 +1,67 @@
+import type { Metadata } from 'next';
+import Link from 'next/link';
+import { PublicShell } from '@/components/public/PublicShell';
+import { ProductCategoryView } from '@/components/products/ProductCategoryView';
+import { getMediaById, getMediaUrl, getSeoForPath, readCmsStore } from '@/lib/cms/store';
+
+export const dynamic = 'force-dynamic';
+
+export async function generateMetadata(): Promise<Metadata> {
+  const store = readCmsStore();
+  const seo = getSeoForPath(store, '/products/timber-round-logs/');
+  return {
+    title: seo?.seoTitle || 'Teak & Timber Round Logs Suppliers in Mysuru',
+    description:
+      seo?.metaDescription ||
+      'Buy teak, mahogany, pine, neem, honne and more round logs from experienced timber suppliers in Mysuru. Retail and bulk supply across Karnataka.',
+    alternates: { canonical: '/products/timber-round-logs/' },
+  };
+}
+
+export default function TimberRoundLogsPage() {
+  const store = readCmsStore();
+  const products = store.products
+    .filter((p) => p.categoryId === 'cat-round-logs' && p.isPublished)
+    .sort((a, b) => a.displayOrder - b.displayOrder)
+    .map((p) => {
+      const m = getMediaById(store, p.featuredMediaId);
+      return {
+        ...p,
+        imageUrl: m?.url || '/media/timber/teakwood-logs.webp',
+        altText: m?.altText || p.name,
+      };
+    });
+
+  return (
+    <PublicShell>
+      <section className="pt-32 pb-16 bg-[#222222] text-[#DCE0D9]">
+        <div className="mx-auto max-w-7xl px-5 sm:px-8">
+          <nav aria-label="Breadcrumb" className="text-xs text-[#878472] mb-6 flex flex-wrap items-center gap-2">
+            <Link href="/timber-suppliers-mysuru/" className="hover:text-[#DCE0D9]">Home</Link>
+            <span>/</span>
+            <Link href="/products/timber-plywood/" className="hover:text-[#DCE0D9]">Products</Link>
+            <span>/</span>
+            <span className="text-[#C1BCAC]">Timber (Round Logs)</span>
+          </nav>
+          <p className="label-eyebrow text-[#878472]">Category 01 · Retail &amp; Bulk</p>
+          <h1 className="font-display text-hero mt-3 text-[#DCE0D9]">Timber (Round Logs)</h1>
+          <p className="mt-5 text-base sm:text-xl text-[#C1BCAC] max-w-3xl font-light leading-relaxed">
+            Strong, carefully selected round logs from a wide range of woods, ideal for
+            construction, carpentry and furniture manufacturing. As experienced timber suppliers in
+            Mysuru and Karnataka, we supply in retail and bulk quantities.
+          </p>
+        </div>
+      </section>
+
+      <section className="bg-[#DCE0D9] text-[#222222] py-16 sm:py-24">
+        <div className="mx-auto max-w-7xl px-5 sm:px-8">
+          <ProductCategoryView
+            products={products}
+            categoryName="Timber (Round Logs)"
+            grainUrl={getMediaUrl(store, 'timber-grain-macro')}
+          />
+        </div>
+      </section>
+    </PublicShell>
+  );
+}
