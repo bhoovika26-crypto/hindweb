@@ -194,6 +194,17 @@ body {
   background-color: rgba(193, 188, 172, 0.22);
 }
 
+/* Hide default desktop scrollbar when custom wood scrollbar is active */
+@media (min-width: 768px) {
+  html.has-wood-scrollbar {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+  html.has-wood-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+}
+
 /* Hide scrollbar for draggable horizontal rails */
 .no-scrollbar::-webkit-scrollbar {
   display: none;

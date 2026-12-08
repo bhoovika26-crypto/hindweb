@@ -4,6 +4,7 @@ import { Footer } from './Footer';
 import { MobileContactBar } from './MobileContactBar';
 import { Navbar } from './Navbar';
 import { SmoothScrollProvider } from './SmoothScrollProvider';
+import { WoodScrollbar } from './WoodScrollbar';
 
 export function PublicShell({
   children,
@@ -28,6 +29,7 @@ export function PublicShell({
   return (
     <SmoothScrollProvider>
       <CustomCursor />
+      <WoodScrollbar />
       <Navbar
         companyName={store.business.companyName}
         logoUrl={logoUrl}
