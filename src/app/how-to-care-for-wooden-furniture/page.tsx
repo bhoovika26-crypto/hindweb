@@ -7,7 +7,7 @@ export const dynamic = 'force-dynamic';
 const PATH = '/how-to-care-for-wooden-furniture/';
 
 export async function generateMetadata(): Promise<Metadata> {
-  const store = readCmsStore();
+  const store = await readCmsStore();
   const seo = getSeoForPath(store, PATH);
   const art = store.articles.find((a) => a.urlPath === PATH);
   return {
@@ -22,6 +22,6 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
-export default function BlogArticle3Page() {
+export default async function BlogArticle3Page() {
   return <BlogArticlePageRenderer urlPath={PATH} />;
 }

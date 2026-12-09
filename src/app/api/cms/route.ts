@@ -35,7 +35,7 @@ export async function GET() {
   if (!session) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
   }
-  const store = readCmsStore();
+  const store = await readCmsStore();
   return NextResponse.json({
     store,
     mediaUsage: Object.fromEntries(store.media.map((m) => [m.id, getMediaUsage(store, m.id)])),
@@ -51,7 +51,7 @@ export async function POST(req: NextRequest) {
   try {
     const body = await req.json();
     const { action } = body;
-    const store = readCmsStore();
+    const store = await readCmsStore();
 
     switch (action) {
       // 1. Visual Page Section Editor
@@ -68,7 +68,7 @@ export async function POST(req: NextRequest) {
           displayOrder: typeof displayOrder === 'number' ? displayOrder : store.sections[idx].displayOrder,
           updatedAt: new Date().toISOString(),
         };
-        writeCmsStore(store);
+        await writeCmsStore(store);
         return NextResponse.json({ ok: true, section: store.sections[idx] });
       }
 
@@ -86,7 +86,7 @@ export async function POST(req: NextRequest) {
           backgroundToken: backgroundToken ?? store.sections[idx].backgroundToken,
           updatedAt: new Date().toISOString(),
         };
-        writeCmsStore(store);
+        await writeCmsStore(store);
         revalidateAllPublic();
         return NextResponse.json({ ok: true, section: store.sections[idx] });
       }
@@ -105,7 +105,7 @@ export async function POST(req: NextRequest) {
           category: category ?? store.media[idx].category,
           focalPoint: focalPoint ?? store.media[idx].focalPoint,
         };
-        writeCmsStore(store);
+        await writeCmsStore(store);
         revalidateAllPublic();
         return NextResponse.json({ ok: true, media: store.media[idx] });
       }
@@ -137,7 +137,7 @@ export async function POST(req: NextRequest) {
         if (store.appearance.heroPosterMediaId === oldMediaId) store.appearance.heroPosterMediaId = newMediaId;
         if (store.appearance.mobileHeroMediaId === oldMediaId) store.appearance.mobileHeroMediaId = newMediaId;
 
-        writeCmsStore(store);
+        await writeCmsStore(store);
         revalidateAllPublic();
         return NextResponse.json({ ok: true });
       }
@@ -153,7 +153,7 @@ export async function POST(req: NextRequest) {
         store.media[idx].url = target.url;
         versions.unshift({ url: currentUrl, replacedAt: new Date().toISOString(), note: 'Restored previous version' });
         store.media[idx].versions = versions.slice(0, 10);
-        writeCmsStore(store);
+        await writeCmsStore(store);
         revalidateAllPublic();
         return NextResponse.json({ ok: true, media: store.media[idx] });
       }
@@ -168,7 +168,7 @@ export async function POST(req: NextRequest) {
           );
         }
         store.media = store.media.filter((m) => m.id !== mediaId);
-        writeCmsStore(store);
+        await writeCmsStore(store);
         return NextResponse.json({ ok: true });
       }
 
@@ -180,7 +180,7 @@ export async function POST(req: NextRequest) {
         if (heroPosterMediaId !== undefined) store.appearance.heroPosterMediaId = heroPosterMediaId;
         if (mobileHeroMediaId !== undefined) store.appearance.mobileHeroMediaId = mobileHeroMediaId;
         if (heroVideoUrl !== undefined) store.appearance.heroVideoUrl = heroVideoUrl;
-        writeCmsStore(store);
+        await writeCmsStore(store);
         revalidateAllPublic();
         return NextResponse.json({ ok: true });
       }
@@ -199,14 +199,14 @@ export async function POST(req: NextRequest) {
             displayOrder: store.products.length + 1,
           });
         }
-        writeCmsStore(store);
+        await writeCmsStore(store);
         revalidateAllPublic();
         return NextResponse.json({ ok: true });
       }
 
       case 'delete-product': {
         store.products = store.products.filter((p) => p.id !== body.productId);
-        writeCmsStore(store);
+        await writeCmsStore(store);
         revalidateAllPublic();
         return NextResponse.json({ ok: true });
       }
@@ -234,7 +234,7 @@ export async function POST(req: NextRequest) {
             publishedAt: new Date().toISOString(),
           });
         }
-        writeCmsStore(store);
+        await writeCmsStore(store);
         revalidateAllPublic();
         revalidatePath(article.urlPath);
         return NextResponse.json({ ok: true, article });
@@ -243,7 +243,7 @@ export async function POST(req: NextRequest) {
       // 6. FAQs CRUD
       case 'save-faqs': {
         store.faqs = body.faqs as FaqItem[];
-        writeCmsStore(store);
+        await writeCmsStore(store);
         revalidateAllPublic();
         return NextResponse.json({ ok: true });
       }
@@ -251,7 +251,7 @@ export async function POST(req: NextRequest) {
       // 7. Testimonials (Customer Reviews)
       case 'save-testimonials': {
         store.testimonials = body.testimonials as TestimonialItem[];
-        writeCmsStore(store);
+        await writeCmsStore(store);
         revalidateAllPublic();
         return NextResponse.json({ ok: true });
       }
@@ -261,7 +261,7 @@ export async function POST(req: NextRequest) {
         const { seo, redirects } = body;
         if (Array.isArray(seo)) store.seo = seo;
         if (Array.isArray(redirects)) store.redirects = redirects;
-        writeCmsStore(store);
+        await writeCmsStore(store);
         revalidateAllPublic();
         return NextResponse.json({ ok: true });
       }
@@ -270,7 +270,7 @@ export async function POST(req: NextRequest) {
       case 'save-business': {
         pushRevision(store, 'settings', 'business', 'Business Settings', store.business);
         store.business = body.business;
-        writeCmsStore(store);
+        await writeCmsStore(store);
         revalidateAllPublic();
         return NextResponse.json({ ok: true });
       }
@@ -278,7 +278,7 @@ export async function POST(req: NextRequest) {
       case 'save-appearance': {
         pushRevision(store, 'settings', 'appearance', 'Appearance Settings', store.appearance);
         store.appearance = body.appearance;
-        writeCmsStore(store);
+        await writeCmsStore(store);
         revalidateAllPublic();
         return NextResponse.json({ ok: true });
       }
@@ -297,7 +297,7 @@ export async function POST(req: NextRequest) {
           const idx = store.articles.findIndex((a) => a.id === rev.entityId);
           if (idx !== -1) store.articles[idx] = rev.snapshot as typeof store.articles[number];
         }
-        writeCmsStore(store);
+        await writeCmsStore(store);
         revalidateAllPublic();
         return NextResponse.json({ ok: true });
       }

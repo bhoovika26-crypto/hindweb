@@ -3,9 +3,9 @@ import { readCmsStore } from '@/lib/cms/store';
 
 export const dynamic = 'force-dynamic';
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = (process.env.NEXT_PUBLIC_SITE_URL || 'https://hindustansawmill.in').replace(/\/+$/, '');
-  const store = readCmsStore();
+  const store = await readCmsStore();
 
   const staticRoutes = [
     '/timber-suppliers-mysuru/',

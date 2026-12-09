@@ -7,7 +7,7 @@ import { getMediaById, getMediaUrl, getSeoForPath, readCmsStore } from '@/lib/cm
 export const dynamic = 'force-dynamic';
 
 export async function generateMetadata(): Promise<Metadata> {
-  const store = readCmsStore();
+  const store = await readCmsStore();
   const seo = getSeoForPath(store, '/products/wooden-planks-sawn-timber/');
   return {
     title: seo?.seoTitle || 'Wooden Planks & Sawn Timber in Mysuru | Saw Mill',
@@ -18,8 +18,8 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
-export default function WoodenPlanksPage() {
-  const store = readCmsStore();
+export default async function WoodenPlanksPage() {
+  const store = await readCmsStore();
   const products = store.products
     .filter((p) => p.categoryId === 'cat-wooden-planks' && p.isPublished)
     .sort((a, b) => a.displayOrder - b.displayOrder)

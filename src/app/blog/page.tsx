@@ -7,7 +7,7 @@ import { getMediaUrl, getSeoForPath, readCmsStore } from '@/lib/cms/store';
 export const dynamic = 'force-dynamic';
 
 export async function generateMetadata(): Promise<Metadata> {
-  const store = readCmsStore();
+  const store = await readCmsStore();
   const seo = getSeoForPath(store, '/blog/');
   return {
     title: seo?.seoTitle || 'Timber & Wood Care Guides | Hindustan Saw Mill & Wood Industries',
@@ -18,8 +18,8 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
-export default function BlogListingPage() {
-  const store = readCmsStore();
+export default async function BlogListingPage() {
+  const store = await readCmsStore();
   const articles = store.articles.filter((a) => a.status === 'published');
 
   return (

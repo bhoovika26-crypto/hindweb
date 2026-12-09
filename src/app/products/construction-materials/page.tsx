@@ -7,7 +7,7 @@ import { getMediaById, getMediaUrl, getSeoForPath, readCmsStore } from '@/lib/cm
 export const dynamic = 'force-dynamic';
 
 export async function generateMetadata(): Promise<Metadata> {
-  const store = readCmsStore();
+  const store = await readCmsStore();
   const seo = getSeoForPath(store, '/products/construction-materials/');
   return {
     title: seo?.seoTitle || 'Shuttering sheets & Construction Materials Dealers Mysuru',
@@ -18,8 +18,8 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
-export default function ConstructionMaterialsPage() {
-  const store = readCmsStore();
+export default async function ConstructionMaterialsPage() {
+  const store = await readCmsStore();
   const products = store.products
     .filter((p) => p.categoryId === 'cat-construction' && p.isPublished)
     .sort((a, b) => a.displayOrder - b.displayOrder)

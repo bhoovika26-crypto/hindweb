@@ -7,7 +7,7 @@ export const dynamic = 'force-dynamic';
 const PATH = '/blog/timber-suppliers-in-mysuru-how-to-choose-right-wood';
 
 export async function generateMetadata(): Promise<Metadata> {
-  const store = readCmsStore();
+  const store = await readCmsStore();
   const seo = getSeoForPath(store, PATH);
   const art = store.articles.find((a) => a.urlPath.replace(/\/+$/, '') === PATH);
   return {
@@ -22,6 +22,6 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
-export default function BlogArticle1Page() {
+export default async function BlogArticle1Page() {
   return <BlogArticlePageRenderer urlPath={PATH} />;
 }

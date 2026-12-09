@@ -8,7 +8,7 @@ import { getMediaUrl, getSeoForPath, readCmsStore } from '@/lib/cms/store';
 export const dynamic = 'force-dynamic';
 
 export async function generateMetadata(): Promise<Metadata> {
-  const store = readCmsStore();
+  const store = await readCmsStore();
   const seo = getSeoForPath(store, '/products/shuttering-plywood/readyboards/');
   return {
     title: seo?.seoTitle || 'Shuttering Plywood Dealers in Mysuru | 8x4 Sheets',
@@ -19,8 +19,8 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
-export default function ShutteringPlywoodPage() {
-  const store = readCmsStore();
+export default async function ShutteringPlywoodPage() {
+  const store = await readCmsStore();
   const waClean = store.business.whatsappNumber?.replace(/\D/g, '') || '';
 
   return (

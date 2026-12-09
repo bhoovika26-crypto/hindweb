@@ -12,7 +12,7 @@ import { getMediaById, getMediaUrl, getSeoForPath, readCmsStore } from '@/lib/cm
 export const dynamic = 'force-dynamic';
 
 export async function generateMetadata(): Promise<Metadata> {
-  const store = readCmsStore();
+  const store = await readCmsStore();
   const seo = getSeoForPath(store, '/timber-suppliers-mysuru/');
   const ogUrl = getMediaUrl(store, seo?.ogMediaId || store.appearance.defaultOgMediaId);
   return {
@@ -29,8 +29,8 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
-export default function HomePage() {
-  const store = readCmsStore();
+export default async function HomePage() {
+  const store = await readCmsStore();
   const sections = Object.fromEntries(
     store.sections
       .filter((s) => s.pageId === 'home')

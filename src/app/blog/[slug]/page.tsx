@@ -10,7 +10,7 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const store = readCmsStore();
+  const store = await readCmsStore();
   const art = store.articles.find(
     (a) => a.urlPath.replace(/\/+$/, '') === `/blog/${slug}`
   );

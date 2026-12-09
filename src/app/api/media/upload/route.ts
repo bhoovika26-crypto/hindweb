@@ -19,7 +19,7 @@ export async function GET() {
   if (!session) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
   }
-  const store = readCmsStore();
+  const store = await readCmsStore();
   const withUsage = store.media.map((m) => ({
     ...m,
     usage: getMediaUsage(store, m.id),
@@ -60,7 +60,7 @@ export async function POST(req: NextRequest) {
       await ensureMediaBucket(sb, 'media');
     }
 
-    const store = readCmsStore();
+    const store = await readCmsStore();
     const createdOrUpdated: MediaAsset[] = [];
 
     for (const file of files) {
@@ -154,7 +154,7 @@ export async function POST(req: NextRequest) {
       createdOrUpdated.push(newAsset);
     }
 
-    writeCmsStore(store);
+    await writeCmsStore(store);
     revalidatePath('/', 'layout');
 
     return NextResponse.json({ ok: true, uploaded: createdOrUpdated });

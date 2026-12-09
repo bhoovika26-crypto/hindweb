@@ -17,7 +17,7 @@ export default async function AdminDashboardPage() {
     redirect('/admin/login/');
   }
 
-  const store = readCmsStore();
+  const store = await readCmsStore();
   const usage = Object.fromEntries(store.media.map((m) => [m.id, getMediaUsage(store, m.id)]));
 
   return (

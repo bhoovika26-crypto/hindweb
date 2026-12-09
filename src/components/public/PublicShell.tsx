@@ -6,14 +6,14 @@ import { Navbar } from './Navbar';
 import { SmoothScrollProvider } from './SmoothScrollProvider';
 import { WoodScrollbar } from './WoodScrollbar';
 
-export function PublicShell({
+export async function PublicShell({
   children,
   isHomeHero = false,
 }: {
   children: React.ReactNode;
   isHomeHero?: boolean;
 }) {
-  const store = readCmsStore();
+  const store = await readCmsStore();
   const logoUrl = store.appearance.logoMediaId
     ? getMediaUrl(store, store.appearance.logoMediaId, '')
     : undefined;

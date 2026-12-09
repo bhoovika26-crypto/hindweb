@@ -7,7 +7,7 @@ import { getMediaById, getMediaUrl, getSeoForPath, readCmsStore } from '@/lib/cm
 export const dynamic = 'force-dynamic';
 
 export async function generateMetadata(): Promise<Metadata> {
-  const store = readCmsStore();
+  const store = await readCmsStore();
   const seo = getSeoForPath(store, '/products/timber-round-logs/');
   return {
     title: seo?.seoTitle || 'Teak & Timber Round Logs Suppliers in Mysuru',
@@ -18,8 +18,8 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
-export default function TimberRoundLogsPage() {
-  const store = readCmsStore();
+export default async function TimberRoundLogsPage() {
+  const store = await readCmsStore();
   const products = store.products
     .filter((p) => p.categoryId === 'cat-round-logs' && p.isPublished)
     .sort((a, b) => a.displayOrder - b.displayOrder)

@@ -3,8 +3,8 @@ import { PublicShell } from '@/components/public/PublicShell';
 import { BlogArticleClient } from './BlogArticleClient';
 import { getMediaById, getMediaUrl, readCmsStore } from '@/lib/cms/store';
 
-export function BlogArticlePageRenderer({ urlPath }: { urlPath: string }) {
-  const store = readCmsStore();
+export async function BlogArticlePageRenderer({ urlPath }: { urlPath: string }) {
+  const store = await readCmsStore();
   const normalized = urlPath.replace(/\/+$/, '');
   const article = store.articles.find(
     (a) => a.urlPath.replace(/\/+$/, '') === normalized && a.status === 'published'

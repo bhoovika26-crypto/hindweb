@@ -8,7 +8,7 @@ import { getMediaUrl, getSeoForPath, readCmsStore } from '@/lib/cms/store';
 export const dynamic = 'force-dynamic';
 
 export async function generateMetadata(): Promise<Metadata> {
-  const store = readCmsStore();
+  const store = await readCmsStore();
   const seo = getSeoForPath(store, '/contact-us/');
   return {
     title: seo?.seoTitle || 'Contact Us | Hindustan Saw Mill & Wood Industries, Mysuru',
@@ -25,7 +25,7 @@ export default async function ContactUsPage({
   searchParams: Promise<{ category?: string; product?: string }>;
 }) {
   const params = await searchParams;
-  const store = readCmsStore();
+  const store = await readCmsStore();
   const b = store.business;
   const waClean = b.whatsappNumber?.replace(/\D/g, '') || '';
 

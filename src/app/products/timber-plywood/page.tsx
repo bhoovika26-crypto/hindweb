@@ -7,7 +7,7 @@ import { getMediaUrl, getSeoForPath, readCmsStore } from '@/lib/cms/store';
 export const dynamic = 'force-dynamic';
 
 export async function generateMetadata(): Promise<Metadata> {
-  const store = readCmsStore();
+  const store = await readCmsStore();
   const seo = getSeoForPath(store, '/products/timber-plywood/');
   return {
     title: seo?.seoTitle || 'Timber, Plywood & Construction Materials in Mysuru',
@@ -18,8 +18,8 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
-export default function ProductsMainPage() {
-  const store = readCmsStore();
+export default async function ProductsMainPage() {
+  const store = await readCmsStore();
   const categories = store.categories
     .filter((c) => c.isPublished)
     .sort((a, b) => a.displayOrder - b.displayOrder)

@@ -27,7 +27,7 @@ export async function GET() {
   if (!session) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
   }
-  const store = readCmsStore();
+  const store = await readCmsStore();
   return NextResponse.json({ enquiries: store.enquiries });
 }
 
@@ -93,7 +93,7 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: parsed.error.issues[0]?.message || 'Validation failed' }, { status: 400 });
     }
 
-    const store = readCmsStore();
+    const store = await readCmsStore();
     const item: EnquiryItem = {
       id: `enq-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
       fullName: parsed.data.fullName.trim(),
@@ -113,7 +113,7 @@ export async function POST(req: NextRequest) {
     };
 
     store.enquiries.unshift(item);
-    writeCmsStore(store);
+    await writeCmsStore(store);
 
     return NextResponse.json({ ok: true, id: item.id, message: 'Thank you. Your enquiry has been received by our Mysuru team.' });
   } catch (err) {
@@ -132,7 +132,7 @@ export async function PATCH(req: NextRequest) {
   const status = body.status as EnquiryStatus | undefined;
   const internalNotes = typeof body.internalNotes === 'string' ? body.internalNotes : undefined;
 
-  const store = readCmsStore();
+  const store = await readCmsStore();
   const idx = store.enquiries.findIndex((e) => e.id === id);
   if (idx === -1) {
     return NextResponse.json({ error: 'Enquiry not found' }, { status: 404 });
@@ -141,7 +141,7 @@ export async function PATCH(req: NextRequest) {
   if (status) store.enquiries[idx].status = status;
   if (internalNotes !== undefined) store.enquiries[idx].internalNotes = internalNotes;
   store.enquiries[idx].updatedAt = new Date().toISOString();
-  writeCmsStore(store);
+  await writeCmsStore(store);
 
   return NextResponse.json({ ok: true, enquiry: store.enquiries[idx] });
 }

@@ -9,8 +9,8 @@ export const metadata: Metadata = {
   alternates: { canonical: '/privacy-policy/' },
 };
 
-export default function PrivacyPolicyPage() {
-  const store = readCmsStore();
+export default async function PrivacyPolicyPage() {
+  const store = await readCmsStore();
 
   return (
     <PublicShell>

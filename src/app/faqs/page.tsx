@@ -8,7 +8,7 @@ import { getSeoForPath, readCmsStore } from '@/lib/cms/store';
 export const dynamic = 'force-dynamic';
 
 export async function generateMetadata(): Promise<Metadata> {
-  const store = readCmsStore();
+  const store = await readCmsStore();
   const seo = getSeoForPath(store, '/faqs/');
   return {
     title: seo?.seoTitle || 'Frequently Asked Questions | Hindustan Saw Mill & Wood Industries',
@@ -19,8 +19,8 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
-export default function FaqsPage() {
-  const store = readCmsStore();
+export default async function FaqsPage() {
+  const store = await readCmsStore();
   const faqs = store.faqs
     .filter((f) => f.isPublished)
     .sort((a, b) => a.displayOrder - b.displayOrder);

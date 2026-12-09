@@ -33,6 +33,7 @@ export async function ensureMediaBucket(sb: SupabaseClient, bucketName = 'media'
     'image/webp',
     'image/avif',
     'application/pdf',
+    'application/json',
     'video/mp4',
     'video/webm',
   ];

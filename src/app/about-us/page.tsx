@@ -7,7 +7,7 @@ import { getMediaById, getMediaUrl, getSeoForPath, readCmsStore } from '@/lib/cm
 export const dynamic = 'force-dynamic';
 
 export async function generateMetadata(): Promise<Metadata> {
-  const store = readCmsStore();
+  const store = await readCmsStore();
   const seo = getSeoForPath(store, '/about-us/');
   return {
     title: seo?.seoTitle || 'About Us | Hindustan Saw Mill & Wood Industries, Mysuru',
@@ -26,8 +26,8 @@ const CORE_VALUES = [
   { name: 'Reliability', desc: 'Stock and delivery you can count on, big or small orders.' },
 ];
 
-export default function AboutUsPage() {
-  const store = readCmsStore();
+export default async function AboutUsPage() {
+  const store = await readCmsStore();
   const aboutHero = store.sections.find((s) => s.id === 'about-hero')?.published;
   const heroMedia = getMediaById(store, aboutHero?.mediaId || 'ed-about-sawmill');
 

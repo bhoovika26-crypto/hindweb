@@ -56,9 +56,9 @@ export async function POST(req: NextRequest) {
 
     const videoUrl = sb.storage.from('media').getPublicUrl(storagePath).data.publicUrl;
 
-    const store = readCmsStore();
+    const store = await readCmsStore();
     store.appearance.heroVideoUrl = videoUrl;
-    writeCmsStore(store);
+    await writeCmsStore(store);
     revalidatePath('/', 'layout');
     revalidatePath('/timber-suppliers-mysuru/');
 
