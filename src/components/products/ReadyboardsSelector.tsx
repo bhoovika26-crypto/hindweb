@@ -3,8 +3,9 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
+import { PLYWOOD_BRANDS } from '@/components/products/BrandInfoText';
 
-const BRANDS = ['Red Tag', 'Mine Gold', 'Magnus', 'K Board (Gloss)'];
+const BRANDS = ['Red Tag', 'Mine Gold', 'Magnus', 'K Board - Glowz'];
 const SIZES = ['8x9', '8x12', '8x18', '8x24', '8x48'];
 const WEIGHTS = ['30 kg', '34 kg'];
 
@@ -14,6 +15,7 @@ export function ReadyboardsSelector() {
   const [brand, setBrand] = useState('Red Tag');
 
   const enquiryLabel = `Readyboards ${weight} (${size}) - ${brand}`;
+  const selectedBrandInfo = PLYWOOD_BRANDS.find((b) => b.name === brand);
 
   return (
     <div className="rounded-sm border border-[#494331]/20 bg-[#EAECE7] p-6 sm:p-8">
@@ -89,6 +91,13 @@ export function ReadyboardsSelector() {
           </div>
         </div>
       </div>
+
+      {selectedBrandInfo && (
+        <div className="mt-6 rounded-sm border border-[#494331]/15 bg-[#DCE0D9]/70 p-4 text-xs sm:text-sm text-[#222222]/85 leading-relaxed">
+          <strong className="text-[#494331]">{selectedBrandInfo.name}:</strong>{' '}
+          {selectedBrandInfo.description}
+        </div>
+      )}
 
       <div className="mt-7 pt-6 border-t border-[#494331]/15 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>

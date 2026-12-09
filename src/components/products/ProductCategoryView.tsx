@@ -4,6 +4,7 @@ import { useState } from 'react';
 import Link from 'next/link';
 import { ArrowUpRight, ChevronLeft, ChevronRight, Images } from 'lucide-react';
 import { ImageLightbox, type LightboxImage } from '@/components/public/ImageLightbox';
+import { BrandInfoText } from '@/components/products/BrandInfoText';
 import type { ProductItem } from '@/lib/cms/types';
 
 export interface ProductGalleryImage {
@@ -151,7 +152,7 @@ export function ProductCategoryView({
 
                   <h2 className="font-display text-3xl text-[#494331] mt-2">{prod.name}</h2>
                   <p className="mt-2.5 text-sm sm:text-base text-[#222222]/85 leading-relaxed">
-                    {prod.shortDescription}
+                    <BrandInfoText text={prod.shortDescription} />
                   </p>
 
                   {prod.applications.length > 0 && (

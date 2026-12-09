@@ -4,6 +4,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import { motion } from 'motion/react';
 import { Search, ArrowUpRight, ChevronLeft, ChevronRight } from 'lucide-react';
+import { BrandInfoText } from '@/components/products/BrandInfoText';
 import type { ProductCategory, ProductItem } from '@/lib/cms/types';
 
 export interface EnrichedProduct extends ProductItem {
@@ -88,7 +89,7 @@ function RollingProductRow({
                   </p>
                   <h4 className="font-display text-2xl text-[#494331] mt-1">{prod.name}</h4>
                   <p className="mt-2 text-sm text-[#222222]/80 line-clamp-2">
-                    {prod.shortDescription}
+                    <BrandInfoText text={prod.shortDescription} />
                   </p>
                 </div>
               </div>

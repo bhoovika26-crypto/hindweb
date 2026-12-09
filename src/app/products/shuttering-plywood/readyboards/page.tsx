@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { Phone, MessageCircle, ArrowUpRight } from 'lucide-react';
 import { PublicShell } from '@/components/public/PublicShell';
 import { ReadyboardsSelector } from '@/components/products/ReadyboardsSelector';
+import { BrandCardsGrid, BrandInfoText } from '@/components/products/BrandInfoText';
 import { getMediaUrl, getSeoForPath, readCmsStore } from '@/lib/cms/store';
 
 export const dynamic = 'force-dynamic';
@@ -71,14 +72,9 @@ export default async function ShutteringPlywoodPage() {
 
               <div className="mt-6">
                 <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#878472] mb-3">
-                  Brands Available
+                  Brands Available (Click any brand for details)
                 </p>
-                <ol className="grid grid-cols-2 gap-2.5 text-sm font-medium text-[#494331]">
-                  <li className="rounded-sm border border-[#494331]/20 bg-[#EAECE7] px-4 py-2.5">1. Red Tag</li>
-                  <li className="rounded-sm border border-[#494331]/20 bg-[#EAECE7] px-4 py-2.5">2. Mine Gold</li>
-                  <li className="rounded-sm border border-[#494331]/20 bg-[#EAECE7] px-4 py-2.5">3. Magnus</li>
-                  <li className="rounded-sm border border-[#494331]/20 bg-[#EAECE7] px-4 py-2.5">4. K Board (Gloss)</li>
-                </ol>
+                <BrandCardsGrid />
               </div>
             </div>
           </div>
@@ -99,9 +95,7 @@ export default async function ShutteringPlywoodPage() {
                 Readyboards
               </h2>
               <p className="mt-4 text-base text-[#222222]/85 leading-relaxed">
-                Pre-finished boards from Red Tag, Mine Gold, Magnus and K Board (Gloss) that save
-                time and effort. Available in <strong>30 kg</strong> and <strong>34 kg</strong>{' '}
-                readyboards.
+                <BrandInfoText text="Pre-finished boards from Red Tag, Mine Gold, Magnus and K Board - Glowz that save time and effort. Available in 30 kg and 34 kg readyboards." />
               </p>
 
               <div className="mt-6 overflow-x-auto">
