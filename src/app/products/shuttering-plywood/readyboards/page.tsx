@@ -23,6 +23,13 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function ShutteringPlywoodPage() {
   const store = await readCmsStore();
   const waClean = store.business.whatsappNumber?.replace(/\D/g, '') || '';
+  const brandIds = store.appearance.brandMediaIds || {};
+  const brandImageUrls: Record<string, string> = {
+    'red-tag': getMediaUrl(store, brandIds['red-tag'] || 'ply-shuttering'),
+    'mine-gold': getMediaUrl(store, brandIds['mine-gold'] || 'ply-shuttering'),
+    magnus: getMediaUrl(store, brandIds['magnus'] || 'ply-shuttering'),
+    'k-board': getMediaUrl(store, brandIds['k-board'] || 'ply-readyboards'),
+  };
 
   return (
     <PublicShell>
@@ -74,7 +81,7 @@ export default async function ShutteringPlywoodPage() {
                 <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#878472] mb-3">
                   Brands Available (Click any brand for details)
                 </p>
-                <BrandCardsGrid />
+                <BrandCardsGrid brandImageUrls={brandImageUrls} />
               </div>
             </div>
           </div>
@@ -95,7 +102,10 @@ export default async function ShutteringPlywoodPage() {
                 Readyboards
               </h2>
               <p className="mt-4 text-base text-[#222222]/85 leading-relaxed">
-                <BrandInfoText text="Pre-finished boards from Red Tag, Mine Gold, Magnus and K Board - Glowz that save time and effort. Available in 30 kg and 34 kg readyboards." />
+                <BrandInfoText
+                  text="Pre-finished boards from Red Tag, Mine Gold, Magnus and K Board - Glowz that save time and effort. Available in 30 kg and 34 kg readyboards."
+                  brandImageUrls={brandImageUrls}
+                />
               </p>
 
               <div className="mt-6 overflow-x-auto">

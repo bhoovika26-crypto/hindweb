@@ -49,9 +49,11 @@ function matchBrand(token: string): PlywoodBrandInfo | undefined {
 
 export function BrandDetailModal({
   brand,
+  imageUrl,
   onClose,
 }: {
   brand: PlywoodBrandInfo | null;
+  imageUrl?: string;
   onClose: () => void;
 }) {
   useEffect(() => {
@@ -74,7 +76,7 @@ export function BrandDetailModal({
           role="dialog"
           aria-modal="true"
           aria-label={brand.name}
-          className="fixed inset-0 z-[950] flex items-center justify-center bg-[#222222]/75 p-4 backdrop-blur-xs"
+          className="fixed inset-0 z-[950] flex items-center justify-center bg-[#222222]/80 p-4 backdrop-blur-xs"
         >
           <motion.div
             initial={{ opacity: 0, scale: 0.95, y: 12 }}
@@ -82,45 +84,68 @@ export function BrandDetailModal({
             exit={{ opacity: 0, scale: 0.96, y: 8 }}
             transition={{ duration: 0.22, ease: 'easeOut' }}
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-lg rounded-2xl border border-[#D99455]/50 bg-[#222222] text-[#DCE0D9] p-7 sm:p-9 shadow-2xl"
+            className="w-full max-w-xl rounded-2xl border border-[#D99455]/50 bg-[#222222] text-[#DCE0D9] overflow-hidden shadow-2xl"
           >
-            <div className="flex items-start justify-between gap-4">
-              <div>
-                <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-[#E09F5A]">
-                  Brand Information
-                </p>
-                <h3 className="font-display text-3xl sm:text-4xl text-[#DCE0D9] mt-1">
-                  {brand.name}
-                </h3>
+            {imageUrl && (
+              <div className="relative aspect-[16/9] w-full bg-[#181818] overflow-hidden">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={imageUrl}
+                  alt={brand.name}
+                  className="h-full w-full object-cover"
+                />
+                <button
+                  type="button"
+                  onClick={onClose}
+                  aria-label="Close brand details"
+                  className="absolute top-3.5 right-3.5 flex h-9 w-9 items-center justify-center rounded-full bg-[#222222]/80 border border-[#DCE0D9]/25 text-[#DCE0D9] hover:bg-[#222222] transition"
+                >
+                  <X className="h-4 w-4" />
+                </button>
               </div>
-              <button
-                type="button"
-                onClick={onClose}
-                aria-label="Close brand details"
-                className="flex h-9 w-9 items-center justify-center rounded-full border border-[#DCE0D9]/25 text-[#DCE0D9] hover:bg-[#DCE0D9]/10 transition"
-              >
-                <X className="h-4 w-4" />
-              </button>
-            </div>
+            )}
 
-            <p className="mt-5 pt-5 border-t border-[#DCE0D9]/15 text-sm sm:text-base text-[#C1BCAC] leading-relaxed">
-              {brand.description}
-            </p>
+            <div className="p-7 sm:p-8">
+              <div className="flex items-start justify-between gap-4">
+                <div>
+                  <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-[#E09F5A]">
+                    Brand Information
+                  </p>
+                  <h3 className="font-display text-3xl sm:text-4xl text-[#DCE0D9] mt-1">
+                    {brand.name}
+                  </h3>
+                </div>
+                {!imageUrl && (
+                  <button
+                    type="button"
+                    onClick={onClose}
+                    aria-label="Close brand details"
+                    className="flex h-9 w-9 items-center justify-center rounded-full border border-[#DCE0D9]/25 text-[#DCE0D9] hover:bg-[#DCE0D9]/10 transition"
+                  >
+                    <X className="h-4 w-4" />
+                  </button>
+                )}
+              </div>
 
-            <div className="mt-7 flex flex-wrap items-center justify-between gap-3">
-              <Link
-                href={`/contact-us/?category=${encodeURIComponent('Shuttering Plywood & Readyboards')}&product=${encodeURIComponent(brand.name)}#enquiry-form`}
-                className="inline-flex items-center gap-2 rounded-full bg-[#DCE0D9] text-[#222222] px-6 py-2.5 text-xs font-semibold uppercase tracking-[0.16em] hover:bg-[#E09F5A] transition"
-              >
-                Enquire for {brand.name} <ArrowUpRight className="h-3.5 w-3.5" />
-              </Link>
-              <button
-                type="button"
-                onClick={onClose}
-                className="text-xs uppercase tracking-wider text-[#878472] hover:text-[#DCE0D9]"
-              >
-                Close
-              </button>
+              <p className="mt-4 pt-4 border-t border-[#DCE0D9]/15 text-sm sm:text-base text-[#C1BCAC] leading-relaxed">
+                {brand.description}
+              </p>
+
+              <div className="mt-7 flex flex-wrap items-center justify-between gap-3">
+                <Link
+                  href={`/contact-us/?category=${encodeURIComponent('Shuttering Plywood & Readyboards')}&product=${encodeURIComponent(brand.name)}#enquiry-form`}
+                  className="inline-flex items-center gap-2 rounded-full bg-[#DCE0D9] text-[#222222] px-6 py-2.5 text-xs font-semibold uppercase tracking-[0.16em] hover:bg-[#E09F5A] transition"
+                >
+                  Enquire for {brand.name} <ArrowUpRight className="h-3.5 w-3.5" />
+                </Link>
+                <button
+                  type="button"
+                  onClick={onClose}
+                  className="text-xs uppercase tracking-wider text-[#878472] hover:text-[#DCE0D9]"
+                >
+                  Close
+                </button>
+              </div>
             </div>
           </motion.div>
         </motion.div>
@@ -131,7 +156,13 @@ export function BrandDetailModal({
 
 const BRAND_REGEX = /(Red Tag|Mine Gold|Magnus|K Board\s*(?:-?\s*Glowz|\(Gloss\))?)/gi;
 
-export function BrandInfoText({ text }: { text: string }) {
+export function BrandInfoText({
+  text,
+  brandImageUrls = {},
+}: {
+  text: string;
+  brandImageUrls?: Record<string, string>;
+}) {
   const [activeBrand, setActiveBrand] = useState<PlywoodBrandInfo | null>(null);
   const parts = text.split(BRAND_REGEX);
 
@@ -157,12 +188,20 @@ export function BrandInfoText({ text }: { text: string }) {
           );
         })}
       </span>
-      <BrandDetailModal brand={activeBrand} onClose={() => setActiveBrand(null)} />
+      <BrandDetailModal
+        brand={activeBrand}
+        imageUrl={activeBrand ? brandImageUrls[activeBrand.key] : undefined}
+        onClose={() => setActiveBrand(null)}
+      />
     </>
   );
 }
 
-export function BrandCardsGrid() {
+export function BrandCardsGrid({
+  brandImageUrls = {},
+}: {
+  brandImageUrls?: Record<string, string>;
+}) {
   const [activeBrand, setActiveBrand] = useState<PlywoodBrandInfo | null>(null);
 
   return (
@@ -185,7 +224,11 @@ export function BrandCardsGrid() {
           </li>
         ))}
       </ol>
-      <BrandDetailModal brand={activeBrand} onClose={() => setActiveBrand(null)} />
+      <BrandDetailModal
+        brand={activeBrand}
+        imageUrl={activeBrand ? brandImageUrls[activeBrand.key] : undefined}
+        onClose={() => setActiveBrand(null)}
+      />
     </>
   );
 }

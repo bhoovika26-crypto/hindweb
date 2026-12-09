@@ -226,6 +226,7 @@ export interface AppearanceSettings {
   heroVideoUrl: string;
   promotionalBanner: string;
   footerNote: string;
+  brandMediaIds?: Record<string, string>;
 }
 
 export interface ContentRevision {

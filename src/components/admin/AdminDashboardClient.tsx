@@ -2460,6 +2460,59 @@ export function AdminDashboardClient({
                   className="w-full rounded border border-[#494331]/25 bg-white px-3 py-2 text-xs"
                 />
               </div>
+
+              {/* Plywood & Readyboard Brand Popup Photos */}
+              <div className="border-t border-[#494331]/15 pt-5">
+                <p className="text-xs font-semibold text-[#494331] mb-1">
+                  Plywood &amp; Readyboard Brand Popup Photos
+                </p>
+                <p className="text-[11px] text-[#878472] mb-4">
+                  Upload or choose the photo shown inside each brand&apos;s popup card on the Shuttering Plywood &amp; Readyboards page.
+                </p>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  {[
+                    { key: 'red-tag', label: '1. Red Tag', fallback: 'ply-shuttering' },
+                    { key: 'mine-gold', label: '2. Mine Gold', fallback: 'ply-shuttering' },
+                    { key: 'magnus', label: '3. Magnus', fallback: 'ply-shuttering' },
+                    { key: 'k-board', label: '4. K Board - Glowz', fallback: 'ply-readyboards' },
+                  ].map((b) => {
+                    const currentId = store.appearance.brandMediaIds?.[b.key] || b.fallback;
+                    return (
+                      <div key={b.key} className="flex items-center gap-3 rounded border border-[#494331]/15 bg-white p-3">
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img
+                          src={getMediaUrlById(currentId)}
+                          alt={b.label}
+                          className="h-14 w-20 object-cover rounded border border-[#494331]/15 shrink-0"
+                        />
+                        <div className="min-w-0 flex-1">
+                          <p className="text-xs font-semibold text-[#494331]">{b.label}</p>
+                          <button
+                            type="button"
+                            onClick={() =>
+                              openPhotoPicker(currentId, (newId) =>
+                                setStore((prev) => ({
+                                  ...prev,
+                                  appearance: {
+                                    ...prev.appearance,
+                                    brandMediaIds: {
+                                      ...(prev.appearance.brandMediaIds || {}),
+                                      [b.key]: newId,
+                                    },
+                                  },
+                                }))
+                              )
+                            }
+                            className="mt-1.5 rounded-full bg-[#494331] text-[#DCE0D9] px-3 py-1 text-[11px]"
+                          >
+                            Change Photo
+                          </button>
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
             </div>
 
             <button
