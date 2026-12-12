@@ -11,7 +11,7 @@ Open `http://localhost:3000` (automatically redirects to `/timber-suppliers-mysu
 ```env
 NEXT_PUBLIC_SITE_URL=https://hindustansawmill.in
 
-# Optional: Supabase Production Database & Storage
+# Required for admin photo uploads and persistent CMS storage
 NEXT_PUBLIC_SUPABASE_URL=your-supabase-project-url
 NEXT_PUBLIC_SUPABASE_ANON_KEY=your-supabase-anon-key
 SUPABASE_SERVICE_ROLE_KEY=your-supabase-service-role-key

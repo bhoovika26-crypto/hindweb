@@ -6,8 +6,12 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { ArrowUpRight, ChevronDown } from 'lucide-react';
 import type { HeroStage, PageSectionContent } from '@/lib/cms/types';
+import { getPublicMediaUrl } from '@/lib/supabase/public-media';
+import { QuotePopup } from './QuotePopup';
 
 gsap.registerPlugin(ScrollTrigger);
+
+const FOG_IMAGE_URL = getPublicMediaUrl('/brand/hero-fog-layer.png');
 
 export function HeroAndJourney({
   hero,
@@ -27,6 +31,10 @@ export function HeroAndJourney({
   const heroRef = useRef<HTMLDivElement>(null);
   const journeyRef = useRef<HTMLDivElement>(null);
   const [activeStage, setActiveStage] = useState(0);
+  const [failedHeroImages, setFailedHeroImages] = useState<string[]>([]);
+  const mobileImageSrc = mobileHeroImageUrl !== heroImageUrl && !failedHeroImages.includes(mobileHeroImageUrl)
+    ? mobileHeroImageUrl
+    : '';
 
   useEffect(() => {
     const updateActiveStage = () => {
@@ -87,7 +95,8 @@ export function HeroAndJourney({
             scrollTrigger: {
               trigger: card,
               start: 'top 80%',
-              once: true,
+              end: 'bottom 8%',
+              toggleActions: 'play reverse play reverse',
             },
           }
         );
@@ -109,11 +118,14 @@ export function HeroAndJourney({
       {/* SECTION 1: Full-Screen Cinematic Hero */}
       <section
         ref={heroRef}
+        data-motion-managed
+        data-curtain-hero
         className="relative min-h-[100svh] flex items-end overflow-hidden bg-[#222222] text-[#DCE0D9]"
       >
         <div className="hero-bg-layer absolute inset-0 pointer-events-none">
           {heroVideoUrl ? (
             <video
+              data-curtain-image
               autoPlay
               muted
               loop
@@ -124,20 +136,24 @@ export function HeroAndJourney({
               <source src={heroVideoUrl} />
             </video>
           ) : (
-            <>
-              {/* eslint-disable-next-line @next/next/no-img-element */}
+            <picture className="block h-full w-full">
+              {mobileImageSrc && <source media="(width < 48rem)" srcSet={mobileImageSrc} />}
               <img
-                src={heroImageUrl}
+                data-curtain-image
+                src={failedHeroImages.includes(heroImageUrl) ? '/media/hero/hero-main.webp' : heroImageUrl}
                 alt={hero.heading || 'Timber that builds, Homes That Last'}
-                className="hidden md:block h-full w-full object-cover opacity-80"
+                className="h-full w-full object-cover opacity-80"
+                fetchPriority="high"
+                onError={(event) => {
+                  const img = event.currentTarget;
+                  const mobileFailed = mobileImageSrc && (img.currentSrc
+                    ? img.currentSrc === new URL(mobileImageSrc, document.baseURI).href
+                    : window.matchMedia('(width < 48rem)').matches);
+                  const failedSrc = mobileFailed ? mobileImageSrc : heroImageUrl;
+                  setFailedHeroImages((previous) => previous.includes(failedSrc) ? previous : [...previous, failedSrc]);
+                }}
               />
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src={mobileHeroImageUrl || heroImageUrl}
-                alt={hero.heading || 'Timber that builds, Homes That Last'}
-                className="md:hidden h-full w-full object-cover opacity-80"
-              />
-            </>
+            </picture>
           )}
           <div className="absolute inset-0 bg-gradient-to-t from-[#222222] via-[#222222]/45 to-[#222222]/55" />
         </div>
@@ -148,13 +164,13 @@ export function HeroAndJourney({
             <div className="animate-fog-roll flex h-full w-[200%] opacity-65">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src="https://manrgtqcjxjozliwfqve.supabase.co/storage/v1/object/public/media/brand/hero-fog-layer.png"
+                src={FOG_IMAGE_URL}
                 alt=""
                 className="h-full w-1/2 object-cover"
               />
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src="https://manrgtqcjxjozliwfqve.supabase.co/storage/v1/object/public/media/brand/hero-fog-layer.png"
+                src={FOG_IMAGE_URL}
                 alt=""
                 className="h-full w-1/2 object-cover scale-x-[-1]"
               />
@@ -162,13 +178,13 @@ export function HeroAndJourney({
             <div className="animate-fog-roll-reverse absolute inset-0 flex h-full w-[200%] opacity-40">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src="https://manrgtqcjxjozliwfqve.supabase.co/storage/v1/object/public/media/brand/hero-fog-layer.png"
+                src={FOG_IMAGE_URL}
                 alt=""
                 className="h-full w-1/2 object-cover scale-x-[-1]"
               />
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src="https://manrgtqcjxjozliwfqve.supabase.co/storage/v1/object/public/media/brand/hero-fog-layer.png"
+                src={FOG_IMAGE_URL}
                 alt=""
                 className="h-full w-1/2 object-cover"
               />
@@ -178,17 +194,17 @@ export function HeroAndJourney({
 
         <div className="relative z-10 mx-auto max-w-7xl w-full px-5 sm:px-8 pt-32 pb-16 sm:pb-24">
           <div className="max-w-4xl">
-            <span className="inline-block text-[11px] font-semibold tracking-[0.24em] uppercase text-[#C1BCAC] mb-5">
+            <span data-curtain-text className="inline-block text-[11px] font-semibold tracking-[0.24em] uppercase text-[#C1BCAC] mb-5">
               {hero.eyebrow || 'EST. 1971'}
             </span>
-            <h1 className="font-display text-hero font-medium text-[#DCE0D9]">
+            <h1 data-curtain-text className="font-display text-hero font-medium text-[#DCE0D9]">
               {hero.heading || 'Timber that builds, Homes That Last'}
             </h1>
-            <p className="mt-6 max-w-2xl text-base sm:text-xl text-[#C1BCAC] leading-relaxed font-light">
+            <p data-curtain-text className="mt-6 max-w-2xl text-base sm:text-xl text-[#C1BCAC] leading-relaxed font-light">
               {hero.subheading ||
                 'Trusted timber suppliers in Mysuru, crafting strength into every project since 1971.'}
             </p>
-            <div className="mt-9 flex flex-wrap items-center gap-4">
+            <div data-curtain-text className="mt-9 flex flex-wrap items-center gap-4">
               <Link
                 href={hero.ctaPrimaryHref || '/products/timber-plywood/'}
                 data-magnetic
@@ -213,10 +229,13 @@ export function HeroAndJourney({
         </div>
       </section>
 
+      <QuotePopup heroRef={heroRef} />
+
       {/* Scroll-Controlled 8-Stage Wood Transformation (Illustrative) */}
       {visibleStages.length > 0 && (
         <section
           ref={journeyRef}
+          data-motion-managed
           className="bg-[#222222] text-[#DCE0D9] py-20 sm:py-28 border-t border-[#DCE0D9]/10"
         >
           <div className="mx-auto max-w-7xl px-5 sm:px-8">

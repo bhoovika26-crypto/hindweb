@@ -12,6 +12,7 @@ export async function BlogArticlePageRenderer({ urlPath }: { urlPath: string }) 
   if (!article) notFound();
 
   const coverMedia = getMediaById(store, article.coverMediaId);
+  const coverUrl = getMediaUrl(store, article.coverMediaId, '/media/editorial/blog-choose-timber.webp');
   const related = store.articles
     .filter((a) => a.id !== article.id && a.status === 'published')
     .slice(0, 2)
@@ -25,7 +26,7 @@ export async function BlogArticlePageRenderer({ urlPath }: { urlPath: string }) 
     '@type': 'Article',
     headline: article.title,
     description: article.metaDescription,
-    image: coverMedia?.url || '/media/editorial/blog-choose-timber.webp',
+    image: coverUrl,
     author: {
       '@type': 'Organization',
       name: store.business.companyName,
@@ -46,7 +47,7 @@ export async function BlogArticlePageRenderer({ urlPath }: { urlPath: string }) 
       />
       <BlogArticleClient
         article={article}
-        coverUrl={coverMedia?.url || getMediaUrl(store, article.coverMediaId)}
+        coverUrl={coverUrl}
         coverAlt={coverMedia?.altText || article.title}
         relatedArticles={related}
       />

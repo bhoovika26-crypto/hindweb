@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { X, Upload, Search, Check, Loader2 } from 'lucide-react';
 import type { MediaAsset } from '@/lib/cms/types';
+import { getPublicMediaUrl } from '@/lib/supabase/public-media';
 
 export function MediaPickerModal({
   open,
@@ -139,7 +140,7 @@ export function MediaPickerModal({
               >
                 <div className="relative aspect-[4/3] bg-[#222222] overflow-hidden">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={m.url} alt={m.altText} className="h-full w-full object-cover" />
+                  <img src={getPublicMediaUrl(m.url)} alt={m.altText} className="h-full w-full object-cover" />
                   {selected && (
                     <span className="absolute top-2 right-2 h-6 w-6 rounded-full bg-[#494331] text-[#DCE0D9] flex items-center justify-center">
                       <Check className="h-3.5 w-3.5" />

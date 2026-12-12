@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Cormorant_Garamond, Manrope } from "next/font/google";
+import Script from "next/script";
 import "./globals.css";
 
 const cormorant = Cormorant_Garamond({
@@ -40,9 +41,11 @@ export default function RootLayout({
   return (
     <html
       lang="en"
+      suppressHydrationWarning
       className={`${cormorant.variable} ${manrope.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col bg-[#DCE0D9] text-[#222222]">
+        <Script id="curtain-intro-init" strategy="beforeInteractive">{`(function(){try{var home=/^\\/(?:timber-suppliers-mysuru\\/?){0,1}$/.test(location.pathname);if(home&&!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.setAttribute('data-curtain-pending','');setTimeout(function(){document.documentElement.removeAttribute('data-curtain-pending')},8000)}}catch(e){}})();`}</Script>
         {children}
       </body>
     </html>

@@ -118,8 +118,13 @@ export async function POST(req: NextRequest) {
         for (const s of store.sections) {
           if (s.draft.mediaId === oldMediaId) s.draft.mediaId = newMediaId;
           if (s.published.mediaId === oldMediaId) s.published.mediaId = newMediaId;
-          s.draft.items?.forEach((i) => { if (i.mediaId === oldMediaId) i.mediaId = newMediaId; });
-          s.published.items?.forEach((i) => { if (i.mediaId === oldMediaId) i.mediaId = newMediaId; });
+          for (const content of [s.draft, s.published]) {
+            content.items?.forEach((i) => {
+              if (i.mediaId === oldMediaId) i.mediaId = newMediaId;
+              if (i.galleryMediaIds) i.galleryMediaIds = Array.from(new Set(i.galleryMediaIds.map((id) => id === oldMediaId ? newMediaId : id)));
+              if (i.hiddenGalleryMediaIds) i.hiddenGalleryMediaIds = Array.from(new Set(i.hiddenGalleryMediaIds.map((id) => id === oldMediaId ? newMediaId : id)));
+            });
+          }
         }
         store.heroStages.forEach((st) => { if (st.mediaId === oldMediaId) st.mediaId = newMediaId; });
         store.categories.forEach((c) => { if (c.heroMediaId === oldMediaId) c.heroMediaId = newMediaId; });

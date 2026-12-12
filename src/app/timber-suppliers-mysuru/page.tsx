@@ -4,10 +4,14 @@ import { ArrowUpRight, Phone, MessageCircle, MapPin } from 'lucide-react';
 import { PublicShell } from '@/components/public/PublicShell';
 import { HeroAndJourney } from '@/components/home/HeroAndJourney';
 import { GetInspiredGallery } from '@/components/home/GetInspiredGallery';
+import { ScrollReveal } from '@/components/home/ScrollReveal';
 import { WoodExplorer } from '@/components/home/WoodExplorer';
+import { BestProducts } from '@/components/home/BestProducts';
+import { ApplicationChooser } from '@/components/home/ApplicationChooser';
 import { HomepageFaqs } from '@/components/home/HomepageFaqs';
-import { TextureMagnifier } from '@/components/public/TextureMagnifier';
 import { getMediaById, getMediaUrl, getSeoForPath, readCmsStore } from '@/lib/cms/store';
+import { getVisibleSectionPhotoIds } from '@/lib/cms/section-photos';
+import { getPublicMediaUrl } from '@/lib/supabase/public-media';
 
 export const dynamic = 'force-dynamic';
 
@@ -42,6 +46,7 @@ export default async function HomePage() {
   const inspiredSec = sections['get-inspired'];
   const productsSec = sections['our-products'];
   const whySec = sections['why-choose-us'];
+  const bestProductsSec = sections['best-products'];
   const ctaSec = sections['contact-cta'];
 
   const heroImageUrl = getMediaUrl(
@@ -61,15 +66,13 @@ export default async function HomePage() {
       imageUrl: getMediaUrl(store, st.mediaId),
     }));
 
-  const inspiredItems = (inspiredSec?.published.items || []).map((item) => {
-    const media = getMediaById(store, item.mediaId);
-    const orderedIds = Array.from(
-      new Set([item.mediaId, ...(item.galleryMediaIds || [])].filter(Boolean) as string[])
-    );
+  const inspiredItems = (inspiredSec?.published.items || []).filter((item) => item.isVisible !== false && getVisibleSectionPhotoIds(item).length > 0).map((item) => {
+    const orderedIds = getVisibleSectionPhotoIds(item);
+    const media = getMediaById(store, orderedIds[0]);
     const gallery = orderedIds.map((id) => {
       const gm = getMediaById(store, id);
       return {
-        url: gm?.url || getMediaUrl(store, id),
+        url: getMediaUrl(store, id),
         title: item.title,
         caption: gm?.caption || item.description,
         alt: gm?.altText || item.title,
@@ -79,20 +82,29 @@ export default async function HomePage() {
       id: item.id,
       title: item.title,
       description: item.description,
-      imageUrl: media?.url || '/media/spaces/doors-windows.webp',
+      imageUrl: getMediaUrl(store, orderedIds[0], '/media/spaces/doors-windows.webp'),
       alt: media?.altText || item.title,
       gallery,
     };
   });
 
+  const illustratedGrains = new Set(['sp-teakwood', 'sp-mahogany', 'sp-silverwood', 'sp-pine', 'sp-neem', 'sp-honne', 'sp-nandi', 'sp-mathi']);
   const enrichedSpecies = store.woodSpecies
     .slice()
     .sort((a, b) => a.displayOrder - b.displayOrder)
-    .map((sp) => ({
-      ...sp,
-      primaryImageUrl: getMediaUrl(store, sp.primaryMediaId),
-      grainImageUrl: getMediaUrl(store, sp.grainMediaId),
-    }));
+    .map((sp) => {
+      const grainIllustrative = !sp.grainMediaId || sp.grainMediaId === 'timber-grain-macro';
+      const bundledGrain = grainIllustrative && illustratedGrains.has(sp.id)
+        ? `/media/timber/grains/${sp.id.replace(/^sp-/, '')}.webp`
+        : undefined;
+      return {
+        ...sp,
+        primaryImageUrl: getMediaUrl(store, sp.primaryMediaId),
+        grainImageUrl: bundledGrain ? getPublicMediaUrl(bundledGrain) : getMediaUrl(store, sp.grainMediaId, '/media/timber/teak-grain-macro.webp'),
+        grainFallbackUrl: bundledGrain,
+        grainIllustrative,
+      };
+    });
 
   const publishedArticles = store.articles.filter((a) => a.status === 'published').slice(0, 3);
   const publishedReviews = store.testimonials.filter((t) => t.isPublished);
@@ -214,6 +226,8 @@ export default async function HomePage() {
         />
       )}
 
+      <ApplicationChooser />
+
       {/* Section 4: Our Products (Editorial Showcase) */}
       {productsSec?.isVisible !== false && (
         <section className="bg-[#DCE0D9] text-[#222222] py-20 sm:py-28">
@@ -236,7 +250,7 @@ export default async function HomePage() {
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-              {(productsSec?.published.items || []).map((item, idx) => (
+              {(productsSec?.published.items || []).filter((item) => item.isVisible !== false).map((item, idx) => (
                 <Link
                   key={item.id}
                   href={item.href || '/products/timber-plywood/'}
@@ -279,9 +293,10 @@ export default async function HomePage() {
 
       {/* Section 5: Why Choose Us */}
       {whySec?.isVisible !== false && (
+        <ScrollReveal>
         <section className="bg-[#222222] text-[#DCE0D9] py-20 sm:py-28">
           <div className="mx-auto max-w-7xl px-5 sm:px-8">
-            <div className="max-w-2xl mb-14">
+            <div data-scroll-reveal className="max-w-2xl mb-14">
               <p className="label-eyebrow text-[#878472]">
                 {whySec?.published.eyebrow || 'WHY CHOOSE US'}
               </p>
@@ -291,9 +306,11 @@ export default async function HomePage() {
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-              {(whySec?.published.items || []).map((item, idx) => (
+              {(whySec?.published.items || []).filter((item) => item.isVisible !== false).map((item, idx) => (
                 <div
                   key={item.id}
+                  data-scroll-reveal
+                  data-reveal-delay={idx * 0.1}
                   className="border-t border-[#DCE0D9]/20 pt-6"
                 >
                   <span className="font-display text-3xl text-[#878472]">0{idx + 1}</span>
@@ -308,25 +325,28 @@ export default async function HomePage() {
             </div>
           </div>
         </section>
+        </ScrollReveal>
       )}
 
-      {/* Section 6: Interactive Wood Explorer */}
+      {bestProductsSec?.isVisible !== false && bestProductsSec && (
+        <BestProducts
+          heading={bestProductsSec.published.heading || 'Discover our best products.'}
+          subheading={bestProductsSec.published.subheading || ''}
+          items={(bestProductsSec.published.items || []).filter((item) => item.isVisible !== false).map((item) => ({
+            id: item.id,
+            title: item.title,
+            description: item.description,
+            href: item.href || '/products/timber-plywood/',
+            imageUrl: getMediaUrl(store, item.mediaId),
+            alt: getMediaById(store, item.mediaId)?.altText || item.title,
+          }))}
+        />
+      )}
+
+      {/* Wood grain viewer */}
       <WoodExplorer
         speciesList={enrichedSpecies}
-        whatsappNumber={store.business.whatsappNumber}
       />
-
-      {/* Section 7: Wood Texture Experience */}
-      <section className="bg-[#C1BCAC]/35 py-16 sm:py-24 border-t border-[#494331]/12">
-        <div className="mx-auto max-w-7xl px-5 sm:px-8">
-          <TextureMagnifier
-            imageUrl={getMediaUrl(store, 'timber-grain-macro', '/media/timber/teak-grain-macro.webp')}
-            alt={getMediaById(store, 'timber-grain-macro')?.altText || 'Teakwood grain macro sample'}
-            title="Inspect the natural grain up close"
-            subtitle="Illustrative grain texture — replaceable with genuine mill sample photography via Admin."
-          />
-        </div>
-      </section>
 
       {/* Section 8: From Our Blog */}
       <section className="bg-[#DCE0D9] text-[#222222] py-20 sm:py-28 border-t border-[#494331]/12">

@@ -42,6 +42,30 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
+html[data-curtain-pending],
+html[data-curtain-pending] body {
+  overflow: hidden;
+}
+
+.curtain-reveal {
+  display: none;
+}
+
+html[data-curtain-pending] .curtain-reveal {
+  display: flex;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-curtain-pending],
+  html[data-curtain-pending] body {
+    overflow: auto;
+  }
+
+  html[data-curtain-pending] .curtain-reveal {
+    display: none;
+  }
+}
+
 .font-display {
   font-family: var(--font-cormorant), Georgia, serif;
 }
@@ -73,6 +97,57 @@ body {
   font-weight: 600;
   letter-spacing: 0.2em;
   text-transform: uppercase;
+}
+
+/* A scroll-driven frame adds depth without changing section dimensions. */
+.section-scroll-frame {
+  position: relative;
+}
+
+.section-scroll-frame::after {
+  content: '';
+  position: absolute;
+  z-index: 2;
+  inset: var(--section-frame-inset, 8px);
+  border: 1px solid currentColor;
+  border-radius: 4px;
+  opacity: var(--section-frame-opacity, 0.24);
+  pointer-events: none;
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .premium-nav a {
+    position: relative;
+  }
+
+  .premium-nav a::after {
+    content: '';
+    position: absolute;
+    right: 0;
+    bottom: -0.45rem;
+    left: 0;
+    height: 1px;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 450ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .premium-nav a:hover::after,
+  .premium-nav a:focus-visible::after {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
+
+  main a[data-magnetic],
+  header a[data-magnetic] {
+    transition: background-color 350ms ease, box-shadow 350ms ease;
+  }
+
+  main a[data-magnetic]:hover,
+  header a[data-magnetic]:hover {
+    box-shadow: 0 10px 24px rgb(34 34 34 / 0.14);
+  }
 }
 
 /* Custom cursor desktop-only */
@@ -194,14 +269,13 @@ body {
   background-color: rgba(193, 188, 172, 0.22);
 }
 
-/* Hide default desktop scrollbar when custom wood scrollbar is active */
+/* Use the in-page rail on desktop while retaining native scrolling. */
 @media (min-width: 768px) {
-  html.has-wood-scrollbar {
+  html.has-page-scroll-rail {
     scrollbar-width: none;
-    -ms-overflow-style: none;
   }
 
-  html.has-wood-scrollbar::-webkit-scrollbar {
+  html.has-page-scroll-rail::-webkit-scrollbar {
     display: none;
   }
 }

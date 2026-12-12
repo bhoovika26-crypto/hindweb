@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { PublicShell } from '@/components/public/PublicShell';
 import { ProductCatalogueClient } from '@/components/products/ProductCatalogueClient';
 import { getMediaUrl, getSeoForPath, readCmsStore } from '@/lib/cms/store';
+import { isApplicationKey } from '@/lib/application-recommendations';
 
 export const dynamic = 'force-dynamic';
 
@@ -18,7 +19,9 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
-export default async function ProductsMainPage() {
+export default async function ProductsMainPage({ searchParams }: { searchParams: Promise<{ application?: string | string[] }> }) {
+  const application = (await searchParams).application;
+  const initialApplication = typeof application === 'string' && isApplicationKey(application) ? application : null;
   const store = await readCmsStore();
   const categories = store.categories
     .filter((c) => c.isPublished)
@@ -56,7 +59,7 @@ export default async function ProductsMainPage() {
 
       <section className="bg-[#DCE0D9] text-[#222222] py-16 sm:py-24">
         <div className="mx-auto max-w-7xl px-5 sm:px-8">
-          <ProductCatalogueClient categories={categories} products={products} />
+          <ProductCatalogueClient key={initialApplication || 'all'} categories={categories} products={products} initialApplication={initialApplication} />
         </div>
       </section>
     </PublicShell>

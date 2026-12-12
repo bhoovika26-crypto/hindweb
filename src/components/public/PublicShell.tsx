@@ -4,7 +4,9 @@ import { Footer } from './Footer';
 import { MobileContactBar } from './MobileContactBar';
 import { Navbar } from './Navbar';
 import { SmoothScrollProvider } from './SmoothScrollProvider';
-import { WoodScrollbar } from './WoodScrollbar';
+import { PageMotion } from './PageMotion';
+import { PageScrollRail } from './PageScrollRail';
+import { CurtainReveal } from './CurtainReveal';
 
 export async function PublicShell({
   children,
@@ -28,8 +30,10 @@ export async function PublicShell({
 
   return (
     <SmoothScrollProvider>
+      {isHomeHero && <CurtainReveal logoUrl={logoUrl} companyName={store.business.companyName} />}
       <CustomCursor />
-      <WoodScrollbar />
+      <PageMotion />
+      <PageScrollRail />
       <Navbar
         companyName={store.business.companyName}
         logoUrl={logoUrl}
@@ -37,7 +41,7 @@ export async function PublicShell({
         isHomeHero={isHomeHero}
         categories={categories}
       />
-      <main className="flex-1">{children}</main>
+      <main id="public-page-content" className="flex-1">{children}</main>
       <Footer business={store.business} footerNote={store.appearance.footerNote} />
       <MobileContactBar
         phone={store.business.phonePrimary}

@@ -1,6 +1,8 @@
 import Link from 'next/link';
 import { Phone, Mail, MapPin } from 'lucide-react';
 import type { BusinessSettings } from '@/lib/cms/types';
+import { getPublicMediaUrl } from '@/lib/supabase/public-media';
+import { StorageImage } from './StorageImage';
 
 export function Footer({
   business,
@@ -15,9 +17,9 @@ export function Footer({
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-12 pb-14 border-b border-[#DCE0D9]/12">
           <div className="lg:col-span-5">
             <div className="flex items-center gap-4">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src="/brand/monogram-light.png"
+              <StorageImage
+                src={getPublicMediaUrl('/brand/monogram-light.png')}
+                fallbackSrc="/brand/monogram-light.png"
                 alt=""
                 className="h-14 w-auto object-contain shrink-0"
               />

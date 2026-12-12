@@ -2,24 +2,39 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { INITIAL_CMS_STORE } from './seed-data';
 import { ensureMediaBucket, getSupabaseAdmin } from '@/lib/supabase/server';
+import { getPublicMediaUrl } from '@/lib/supabase/public-media';
 import type { CmsStore, MediaAsset, PageSection, SeoRecord } from './types';
 
 const DATA_DIR = path.join(process.cwd(), '.data');
 const STORE_PATH = path.join(DATA_DIR, 'cms-store.json');
 const SUPABASE_STORE_PATH = 'system/cms-store.json';
 
-function resolveSupabaseSiteUrl(url: string): string {
-  const sbUrl = process.env.NEXT_PUBLIC_SUPABASE_URL?.replace(/\/+$/, '');
-  if (sbUrl && url.startsWith('/media/')) {
-    return `${sbUrl}/storage/v1/object/public/media/site/${url.slice('/media/'.length)}`;
+// Add new built-in sections to existing stores without overwriting edited content.
+function withBestProductsSection(store: CmsStore): CmsStore {
+  if (!store.sections.some((section) => section.pageId === 'home' && section.sectionKey === 'best-products')) {
+    const source = INITIAL_CMS_STORE.sections.find((section) => section.id === 'home-products');
+    if (source) {
+      const section = structuredClone(source);
+      section.id = 'home-best-products';
+      section.sectionKey = 'best-products';
+      section.label = 'Best Products';
+      section.displayOrder = 5.5;
+      section.draft.eyebrow = section.published.eyebrow = 'OUR BEST PRODUCTS';
+      section.draft.heading = section.published.heading = 'Discover our best products.';
+      section.draft.subheading = section.published.subheading = 'Explore our selection of timber and materials for your next project.';
+      const items = [
+        { id: 'best-teakwood', title: 'Teakwood', description: 'Explore teakwood for furniture, doors and other timber projects.', mediaId: 'timber-teakwood', href: '/products/timber-round-logs/' },
+        { id: 'best-mahogany', title: 'Mahogany', description: 'Discover mahogany for furniture, cabinets and interiors.', mediaId: 'timber-mahogany', href: '/products/timber-round-logs/' },
+        { id: 'best-readyboards', title: 'Readyboards', description: 'Explore readyboards for furniture and interior projects.', mediaId: 'ply-readyboards', href: '/products/shuttering-plywood/readyboards/' },
+        { id: 'best-shuttering-plywood', title: 'Shuttering Plywood', description: 'Browse shuttering plywood for concrete formwork.', mediaId: 'ply-shuttering', href: '/products/shuttering-plywood/readyboards/' },
+        { id: 'best-round-logs', title: 'Round Logs', description: 'Explore our range of timber round logs.', mediaId: 'stage-2-logs', href: '/products/timber-round-logs/' },
+      ];
+      section.draft.items = structuredClone(items);
+      section.published.items = structuredClone(items);
+      store.sections.push(section);
+    }
   }
-  return url;
-}
-
-function getSeededStore(): CmsStore {
-  const seeded = structuredClone(INITIAL_CMS_STORE);
-  seeded.media = seeded.media.map((m) => ({ ...m, url: resolveSupabaseSiteUrl(m.url) }));
-  return seeded;
+  return store;
 }
 
 export async function readCmsStore(): Promise<CmsStore> {
@@ -29,7 +44,7 @@ export async function readCmsStore(): Promise<CmsStore> {
       const { data, error } = await sb.storage.from('media').download(SUPABASE_STORE_PATH);
       if (!error && data) {
         const text = await data.text();
-        return JSON.parse(text) as CmsStore;
+        return withBestProductsSection(JSON.parse(text) as CmsStore);
       }
     } catch {
       // Fall through to local/seed
@@ -39,7 +54,7 @@ export async function readCmsStore(): Promise<CmsStore> {
   try {
     if (fs.existsSync(STORE_PATH)) {
       const raw = fs.readFileSync(STORE_PATH, 'utf8');
-      const parsed = JSON.parse(raw) as CmsStore;
+      const parsed = withBestProductsSection(JSON.parse(raw) as CmsStore);
       if (sb) {
         await writeCmsStore(parsed);
       }
@@ -49,7 +64,7 @@ export async function readCmsStore(): Promise<CmsStore> {
     // Ignore read-only fs errors
   }
 
-  const seeded = getSeededStore();
+  const seeded = withBestProductsSection(structuredClone(INITIAL_CMS_STORE));
   await writeCmsStore(seeded);
   return seeded;
 }
@@ -82,7 +97,8 @@ export async function writeCmsStore(nextStore: CmsStore): Promise<void> {
 
 export function getMediaById(store: CmsStore, id?: string | null): MediaAsset | undefined {
   if (!id) return undefined;
-  return store.media.find((m) => m.id === id);
+  const asset = store.media.find((m) => m.id === id);
+  return asset ? { ...asset, url: getPublicMediaUrl(asset.url) } : undefined;
 }
 
 export function getMediaUrl(
@@ -91,7 +107,7 @@ export function getMediaUrl(
   fallback = '/media/hero/hero-main.webp'
 ): string {
   const found = getMediaById(store, id)?.url;
-  return resolveSupabaseSiteUrl(found || fallback);
+  return found || getPublicMediaUrl(fallback);
 }
 
 export interface MediaUsageItem {

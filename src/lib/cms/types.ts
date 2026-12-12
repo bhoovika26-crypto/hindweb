@@ -43,6 +43,8 @@ export interface PageSectionContent {
     description: string;
     mediaId?: string;
     galleryMediaIds?: string[];
+    hiddenGalleryMediaIds?: string[];
+    isVisible?: boolean;
     href?: string;
     badge?: string;
   }>;

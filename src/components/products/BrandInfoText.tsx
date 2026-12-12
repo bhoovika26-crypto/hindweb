@@ -84,28 +84,20 @@ export function BrandDetailModal({
             exit={{ opacity: 0, scale: 0.96, y: 8 }}
             transition={{ duration: 0.22, ease: 'easeOut' }}
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-xl rounded-2xl border border-[#D99455]/50 bg-[#222222] text-[#DCE0D9] overflow-hidden shadow-2xl"
+            className={`w-full ${imageUrl ? 'max-w-5xl md:grid md:grid-cols-2' : 'max-w-xl'} max-h-[90dvh] overflow-y-auto rounded-2xl border border-[#D99455]/50 bg-[#222222] text-[#DCE0D9] shadow-2xl`}
           >
             {imageUrl && (
-              <div className="relative aspect-[16/9] w-full bg-[#181818] overflow-hidden">
+              <div className="relative aspect-[16/9] md:aspect-auto md:min-h-[420px] w-full bg-[#181818] overflow-hidden">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={imageUrl}
                   alt={brand.name}
                   className="h-full w-full object-cover"
                 />
-                <button
-                  type="button"
-                  onClick={onClose}
-                  aria-label="Close brand details"
-                  className="absolute top-3.5 right-3.5 flex h-9 w-9 items-center justify-center rounded-full bg-[#222222]/80 border border-[#DCE0D9]/25 text-[#DCE0D9] hover:bg-[#222222] transition"
-                >
-                  <X className="h-4 w-4" />
-                </button>
               </div>
             )}
 
-            <div className="p-7 sm:p-8">
+            <div className="p-7 sm:p-8 md:py-10 flex flex-col justify-center">
               <div className="flex items-start justify-between gap-4">
                 <div>
                   <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-[#E09F5A]">
@@ -115,7 +107,6 @@ export function BrandDetailModal({
                     {brand.name}
                   </h3>
                 </div>
-                {!imageUrl && (
                   <button
                     type="button"
                     onClick={onClose}
@@ -124,7 +115,6 @@ export function BrandDetailModal({
                   >
                     <X className="h-4 w-4" />
                   </button>
-                )}
               </div>
 
               <p className="mt-4 pt-4 border-t border-[#DCE0D9]/15 text-sm sm:text-base text-[#C1BCAC] leading-relaxed">

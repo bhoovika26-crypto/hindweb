@@ -3,9 +3,10 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import { motion } from 'motion/react';
-import { Search, ArrowUpRight, ChevronLeft, ChevronRight } from 'lucide-react';
+import { Search, ArrowUpRight } from 'lucide-react';
 import { BrandInfoText } from '@/components/products/BrandInfoText';
 import type { ProductCategory, ProductItem } from '@/lib/cms/types';
+import { APPLICATION_RECOMMENDATIONS, type ApplicationKey } from '@/lib/application-recommendations';
 
 export interface EnrichedProduct extends ProductItem {
   imageUrl: string;
@@ -13,65 +14,66 @@ export interface EnrichedProduct extends ProductItem {
 
 function RollingProductRow({
   title,
-  eyebrow,
   products,
   categories,
 }: {
   title: string;
-  eyebrow: string;
   products: EnrichedProduct[];
   categories: Array<ProductCategory & { imageUrl: string }>;
 }) {
   const railRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const rail = railRef.current;
+    if (!rail || products.length < 2) return;
+    const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const cycleWidth = () => {
+      const cards = rail.querySelectorAll<HTMLElement>('[data-product-card]');
+      return cards[products.length]?.offsetLeft - cards[0]?.offsetLeft || 0;
+    };
+    const resetPosition = () => { rail.scrollLeft = 0; };
+    resetPosition();
+    const observer = new ResizeObserver(resetPosition);
+    observer.observe(rail);
+    motionPreference.addEventListener('change', resetPosition);
+    const timer = window.setInterval(() => {
+      if (motionPreference.matches || document.hidden || rail.parentElement?.matches(':hover') || rail.parentElement?.contains(document.activeElement)) return;
+      const width = cycleWidth();
+      if (!width) return;
+      if (rail.scrollLeft >= width - 1) rail.scrollLeft -= width;
+      rail.scrollLeft += 1;
+    }, 35);
+    return () => {
+      window.clearInterval(timer);
+      observer.disconnect();
+      motionPreference.removeEventListener('change', resetPosition);
+    };
+  }, [products.length]);
 
   if (products.length === 0) return null;
-
-  const scrollByAmount = (dir: -1 | 1) => {
-    railRef.current?.scrollBy({ left: dir * 360, behavior: 'smooth' });
-  };
 
   return (
     <div className="space-y-4">
       <div className="flex items-end justify-between gap-4">
         <div>
-          <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#878472]">
-            {eyebrow}
-          </p>
           <h3 className="font-display text-2xl sm:text-3xl text-[#494331] mt-0.5">{title}</h3>
         </div>
-        {products.length > 3 && (
-          <div className="flex items-center gap-2">
-            <button
-              type="button"
-              onClick={() => scrollByAmount(-1)}
-              aria-label={`Scroll ${title} left`}
-              className="flex h-9 w-9 items-center justify-center rounded-full border border-[#494331]/25 bg-[#EAECE7] text-[#494331] hover:bg-[#494331] hover:text-[#DCE0D9] transition"
-            >
-              <ChevronLeft className="h-4 w-4" />
-            </button>
-            <button
-              type="button"
-              onClick={() => scrollByAmount(1)}
-              aria-label={`Scroll ${title} right`}
-              className="flex h-9 w-9 items-center justify-center rounded-full border border-[#494331]/25 bg-[#EAECE7] text-[#494331] hover:bg-[#494331] hover:text-[#DCE0D9] transition"
-            >
-              <ChevronRight className="h-4 w-4" />
-            </button>
-          </div>
-        )}
       </div>
 
       <div
         ref={railRef}
         data-cursor="DRAG"
-        className="flex gap-6 overflow-x-auto no-scrollbar scroll-smooth snap-x snap-mandatory pb-2"
+        tabIndex={0}
+        aria-label={`${title} products`}
+        className="flex gap-6 overflow-x-auto no-scrollbar pb-2"
       >
-        {products.map((prod) => {
+        {(products.length > 1 ? [0, 1, 2, 3, 4] : [1]).flatMap((copy) => products.map((prod) => {
           const cat = categories.find((c) => c.id === prod.categoryId);
           return (
             <div
-              key={prod.id}
-              className="w-[280px] sm:w-[320px] shrink-0 snap-start rounded-2xl border border-[#494331]/15 bg-[#EAECE7] overflow-hidden flex flex-col justify-between shadow-sm"
+              key={`${copy}-${prod.id}`}
+              data-product-card
+              aria-hidden={copy !== 1 ? true : undefined}
+              className={`w-[280px] sm:w-[320px] shrink-0 rounded-2xl border border-[#494331]/15 bg-[#EAECE7] overflow-hidden flex flex-col justify-between shadow-sm ${copy !== 1 ? 'motion-reduce:hidden' : ''}`}
             >
               <div>
                 <div className="aspect-[16/11] overflow-hidden bg-[#222222]">
@@ -89,19 +91,21 @@ function RollingProductRow({
                   </p>
                   <h4 className="font-display text-2xl text-[#494331] mt-1">{prod.name}</h4>
                   <p className="mt-2 text-sm text-[#222222]/80 line-clamp-2">
-                    <BrandInfoText text={prod.shortDescription} />
+                    {copy === 1 ? <BrandInfoText text={prod.shortDescription} /> : prod.shortDescription}
                   </p>
                 </div>
               </div>
               <div className="px-5 pb-5 pt-2 flex items-center justify-between border-t border-[#494331]/10">
                 <Link
                   href={cat?.slug || '/products/timber-plywood/'}
+                  tabIndex={copy !== 1 ? -1 : undefined}
                   className="text-xs font-semibold uppercase tracking-[0.14em] text-[#494331] hover:underline"
                 >
                   View Category
                 </Link>
                 <Link
                   href={`/contact-us/?product=${encodeURIComponent(prod.name)}#enquiry-form`}
+                  tabIndex={copy !== 1 ? -1 : undefined}
                   className="inline-flex items-center gap-1 rounded-full bg-[#494331] text-[#DCE0D9] px-4 py-1.5 text-[11px] font-semibold uppercase tracking-wider hover:bg-[#222222] transition"
                 >
                   Enquire <ArrowUpRight className="h-3 w-3" />
@@ -109,7 +113,7 @@ function RollingProductRow({
               </div>
             </div>
           );
-        })}
+        }))}
       </div>
     </div>
   );
@@ -118,9 +122,11 @@ function RollingProductRow({
 export function ProductCatalogueClient({
   categories,
   products,
+  initialApplication,
 }: {
   categories: Array<ProductCategory & { imageUrl: string }>;
   products: EnrichedProduct[];
+  initialApplication: ApplicationKey | null;
 }) {
   const scrollSectionRef = useRef<HTMLDivElement>(null);
   const [activeCatIdx, setActiveCatIdx] = useState(0);
@@ -155,11 +161,36 @@ export function ProductCatalogueClient({
 
   const [query, setQuery] = useState('');
   const [selectedCat, setSelectedCat] = useState<string>('all');
+  const [application, setApplication] = useState<ApplicationKey | null>(initialApplication);
+
+  const showcaseCategories = (() => {
+    const logs = categories.find((category) => category.id === 'cat-round-logs');
+    const planks = categories.find((category) => category.id === 'cat-wooden-planks');
+    if (!logs || !planks) return categories.map((category) => ({ ...category, links: [category] }));
+    return categories.flatMap((category) => {
+      if (category.id === planks.id) return [];
+      if (category.id === logs.id) return [{
+        ...category,
+        name: 'Timber (Round Logs & Sawn Sizes)',
+        shortDescription: 'Explore carefully selected timber in round logs and sawn sizes for construction, carpentry and furniture.',
+        links: [logs, planks],
+      }];
+      return [{ ...category, links: [category] }];
+    });
+  })();
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
     return products.filter((p) => {
       if (!p.isPublished) return false;
+      if (application) {
+        const recommended: readonly string[] = APPLICATION_RECOMMENDATIONS[application].species;
+        const name = p.name.toLowerCase();
+        const matches = recommended.some((term) => term === 'Construction Materials'
+          ? p.categoryId === 'cat-construction'
+          : name.includes(term.toLowerCase()));
+        if (!matches) return false;
+      }
       if (selectedCat !== 'all' && p.categoryId !== selectedCat) return false;
       if (!q) return true;
       return (
@@ -168,14 +199,13 @@ export function ProductCatalogueClient({
         p.applications.some((a) => a.toLowerCase().includes(q))
       );
     });
-  }, [products, query, selectedCat]);
+  }, [products, query, selectedCat, application]);
 
-  const teakProducts = filtered.filter((p) => p.name.toLowerCase().includes('teak'));
+  const timberAndPlankProducts = filtered.filter(
+    (p) => p.categoryId === 'cat-wooden-planks' || p.name.toLowerCase().includes('teak')
+  );
   const roundLogProducts = filtered.filter(
     (p) => p.categoryId === 'cat-round-logs' && !p.name.toLowerCase().includes('teak')
-  );
-  const plankProducts = filtered.filter(
-    (p) => p.categoryId === 'cat-wooden-planks' && !p.name.toLowerCase().includes('teak')
   );
   const constructionAndPlywood = filtered.filter(
     (p) => p.categoryId === 'cat-construction' || p.categoryId === 'cat-shuttering-plywood'
@@ -184,25 +214,25 @@ export function ProductCatalogueClient({
   return (
     <div>
       {/* Sticky Editorial Split Showcase */}
-      <div
+      {!application && <div
         ref={scrollSectionRef}
         className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start mb-24"
       >
         {/* Left Sticky Navigation & Narrative */}
         <div className="lg:col-span-5 lg:sticky lg:top-28">
           <p className="label-eyebrow text-[#878472]">
-            Material Catalogue · 01 — 0{categories.length}
+            Material Catalogue · 01 — 0{showcaseCategories.length}
           </p>
           <h2 className="font-display text-section-title mt-3 text-[#494331]">
             Crafted timber &amp; structural materials.
           </h2>
           <p className="mt-4 text-sm text-[#222222]/75 leading-relaxed max-w-md">
-            Scroll through our four core product divisions or select a category below to explore
+            Scroll through our product divisions or select a category below to explore
             species, grades, and bulk supply options.
           </p>
 
           <div className="mt-8 space-y-1.5 border-l border-[#494331]/20">
-            {categories.map((cat, idx) => {
+            {showcaseCategories.map((cat, idx) => {
               const isActive = activeCatIdx === idx;
               return (
                 <button
@@ -229,7 +259,7 @@ export function ProductCatalogueClient({
 
         {/* Right Editorial Product Cards */}
         <div className="lg:col-span-7 space-y-12 sm:space-y-16">
-          {categories.map((cat, idx) => {
+          {showcaseCategories.map((cat, idx) => {
             const isActive = activeCatIdx === idx;
             return (
               <motion.article
@@ -245,7 +275,7 @@ export function ProductCatalogueClient({
                     : 'bg-[#EAECE7] text-[#222222] border-[#494331]/15 shadow-sm scale-[0.985]'
                 }`}
               >
-                <Link href={cat.slug} data-cursor="EXPLORE" className="block">
+                <div className="block">
                   <div className="relative aspect-[16/9] overflow-hidden bg-[#181818]">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
@@ -277,31 +307,30 @@ export function ProductCatalogueClient({
                         {cat.shortDescription}
                       </p>
                     </div>
-                    <span
-                      className={`inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border transition ${
-                        isActive
-                          ? 'bg-[#DCE0D9] text-[#222222] border-transparent group-hover:bg-[#E09F5A]'
-                          : 'border-[#494331]/25 text-[#494331] group-hover:bg-[#494331] group-hover:text-[#DCE0D9]'
-                      }`}
-                    >
-                      <ArrowUpRight className="h-4 w-4" />
-                    </span>
                   </div>
-                </Link>
+                  <div className="flex flex-wrap gap-3 px-7 pb-7 sm:px-9 sm:pb-9">
+                    {cat.links.map((link) => (
+                      <Link key={link.id} href={link.slug} className={`inline-flex items-center gap-2 rounded-full border px-4 py-2 text-xs font-semibold uppercase tracking-wider transition ${isActive ? 'border-[#DCE0D9]/40 text-[#DCE0D9] hover:bg-[#DCE0D9] hover:text-[#222222]' : 'border-[#494331]/30 text-[#494331] hover:bg-[#494331] hover:text-[#DCE0D9]'}`}>
+                        {cat.links.length > 1 ? (link.id === 'cat-round-logs' ? 'View Round Logs' : 'View Sawn Sizes') : 'View Category'} <ArrowUpRight className="h-3.5 w-3.5" />
+                      </Link>
+                    ))}
+                  </div>
+                </div>
               </motion.article>
             );
           })}
         </div>
-      </div>
+      </div>}
 
       {/* Categorized Rolling Material Directory (Teakwood First) */}
-      <div className="border-t border-[#494331]/15 pt-14">
+      <div id="material-directory" className="scroll-mt-28 border-t border-[#494331]/15 pt-14">
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-12">
           <div>
             <p className="label-eyebrow text-[#878472]">Material Directory</p>
             <h2 className="font-display text-3xl sm:text-4xl text-[#494331] mt-1">
               Search &amp; filter all materials
             </h2>
+            {application && <p className="mt-2 text-sm text-[#494331]">Showing recommendations for {APPLICATION_RECOMMENDATIONS[application].label}. <button type="button" onClick={() => setApplication(null)} className="font-semibold underline underline-offset-4">Show all products</button></p>}
           </div>
 
           <div className="flex flex-col sm:flex-row gap-3">
@@ -332,26 +361,18 @@ export function ProductCatalogueClient({
         </div>
 
         <div className="space-y-12">
+          {filtered.length === 0 && <p className="text-sm text-[#494331]">No products match these filters.</p>}
           <RollingProductRow
-            eyebrow="Row 01 · Featured Signature Timber"
-            title="Teakwood Products (1st, M & 2nd Grades)"
-            products={teakProducts}
-            categories={categories}
-          />
-          <RollingProductRow
-            eyebrow="Row 02 · Retail & Bulk Logs"
             title="Hardwood & Softwood Round Logs"
             products={roundLogProducts}
             categories={categories}
           />
           <RollingProductRow
-            eyebrow="Row 03 · Cut at Our Mysuru Saw Mill"
-            title="Wooden Planks (Sawn Sizes)"
-            products={plankProducts}
+            title="Teakwood (1st, M & 2nd Grades) & Wooden Planks (Sawn Sizes)"
+            products={timberAndPlankProducts}
             categories={categories}
           />
           <RollingProductRow
-            eyebrow="Row 04 · Site Formwork & Boards"
             title="Construction Materials, Shuttering Plywood & Readyboards"
             products={constructionAndPlywood}
             categories={categories}

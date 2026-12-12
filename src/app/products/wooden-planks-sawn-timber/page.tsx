@@ -29,14 +29,14 @@ export default async function WoodenPlanksPage() {
       const gallery = orderedIds.map((id) => {
         const gm = getMediaById(store, id);
         return {
-          url: gm?.url || getMediaUrl(store, id),
+          url: getMediaUrl(store, id),
           alt: gm?.altText || p.name,
           title: gm?.title || p.name,
         };
       });
       return {
         ...p,
-        imageUrl: m?.url || '/media/timber/planks-stack.webp',
+        imageUrl: getMediaUrl(store, p.featuredMediaId, '/media/timber/planks-stack.webp'),
         altText: m?.altText || p.name,
         gallery,
       };

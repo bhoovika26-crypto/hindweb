@@ -2,14 +2,17 @@
 
 import { useState } from 'react';
 import { ZoomIn } from 'lucide-react';
+import { StorageImage } from './StorageImage';
 
 export function TextureMagnifier({
   imageUrl,
+  fallbackUrl,
   alt,
   title,
   subtitle,
 }: {
   imageUrl: string;
+  fallbackUrl?: string;
   alt: string;
   title: string;
   subtitle: string;
@@ -32,9 +35,11 @@ export function TextureMagnifier({
       onMouseMove={handleMove}
       className="relative overflow-hidden rounded-sm border border-[#494331]/20 bg-[#222222] aspect-[16/9] select-none"
     >
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img
+      <StorageImage
         src={imageUrl}
+        fallbackSrc={fallbackUrl}
+        loading="lazy"
+        decoding="async"
         alt={alt}
         className="h-full w-full object-cover transition-transform duration-500"
         style={{

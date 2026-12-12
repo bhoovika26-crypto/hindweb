@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import {
   LayoutDashboard,
@@ -47,6 +47,8 @@ import type {
   TestimonialItem,
 } from '@/lib/cms/types';
 import type { MediaUsageItem } from '@/lib/cms/store';
+import { getSectionPhotoIds } from '@/lib/cms/section-photos';
+import { getPublicMediaUrl } from '@/lib/supabase/public-media';
 import { MediaPickerModal } from './MediaPickerModal';
 import { TiptapEditor } from './TiptapEditor';
 
@@ -99,6 +101,8 @@ export function AdminDashboardClient({
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
   const [toast, setToast] = useState<{ type: 'ok' | 'err'; text: string } | null>(null);
   const [saving, setSaving] = useState(false);
+  const draggedPhoto = useRef<{ itemId: string; photoId: string; x: number; y: number } | null>(null);
+  const [draggingPhotoId, setDraggingPhotoId] = useState<string | null>(null);
 
   // Media Picker Modal state
   const [pickerState, setPickerState] = useState<{
@@ -172,7 +176,7 @@ export function AdminDashboardClient({
   };
 
   const getMediaUrlById = (id?: string) =>
-    store.media.find((m) => m.id === id)?.url || '/media/hero/hero-main.webp';
+    getPublicMediaUrl(store.media.find((m) => m.id === id)?.url || '/media/hero/hero-main.webp');
 
   const openPhotoPicker = (currentId: string | undefined, onSelect: (id: string) => void) => {
     setPickerState({ open: true, currentId, onSelect });
@@ -669,13 +673,33 @@ export function AdminDashboardClient({
                     )}
 
                     {/* Section Items (e.g. Get Inspired / Our Products / Why Choose Us) */}
-                    {activeSection.draft.items && activeSection.draft.items.length > 0 && (
+                    {activeSection.draft.items && (
                       <div className="space-y-3 border-t border-[#494331]/12 pt-4">
                         <p className="text-xs font-semibold uppercase tracking-wider text-[#878472]">
                           Section Items
                         </p>
                         {activeSection.draft.items.map((item, idx) => (
                           <div key={item.id} className="rounded-sm border border-[#494331]/15 bg-[#DCE0D9]/50 p-3 space-y-2">
+                            <div className="flex flex-wrap items-center justify-between gap-2">
+                              <span className="text-[10px] font-semibold uppercase tracking-wider text-[#878472]">{item.isVisible === false ? 'Hidden from visitors' : 'Visible to visitors'}</span>
+                              <div className="flex gap-1">
+                                <button type="button" aria-label={`Move ${item.title} up`} disabled={idx === 0} onClick={() => {
+                                  const items = [...(activeSection.draft.items || [])];
+                                  [items[idx - 1], items[idx]] = [items[idx], items[idx - 1]];
+                                  updateLocalSection({ ...activeSection, draft: { ...activeSection.draft, items } });
+                                }} className="rounded border border-[#494331]/25 p-1.5 disabled:opacity-30"><ArrowUp className="h-3.5 w-3.5" /></button>
+                                <button type="button" aria-label={`Move ${item.title} down`} disabled={idx === (activeSection.draft.items?.length || 0) - 1} onClick={() => {
+                                  const items = [...(activeSection.draft.items || [])];
+                                  [items[idx], items[idx + 1]] = [items[idx + 1], items[idx]];
+                                  updateLocalSection({ ...activeSection, draft: { ...activeSection.draft, items } });
+                                }} className="rounded border border-[#494331]/25 p-1.5 disabled:opacity-30"><ArrowDown className="h-3.5 w-3.5" /></button>
+                                <button type="button" aria-label={`${item.isVisible === false ? 'Show' : 'Hide'} ${item.title}`} onClick={() => {
+                                  const items = [...(activeSection.draft.items || [])];
+                                  items[idx] = { ...item, isVisible: item.isVisible === false };
+                                  updateLocalSection({ ...activeSection, draft: { ...activeSection.draft, items } });
+                                }} className="rounded border border-[#494331]/25 p-1.5">{item.isVisible === false ? <EyeOff className="h-3.5 w-3.5" /> : <Eye className="h-3.5 w-3.5" />}</button>
+                              </div>
+                            </div>
                             <div className="flex items-center justify-between gap-2">
                               <input
                                 type="text"
@@ -693,7 +717,12 @@ export function AdminDashboardClient({
                                   onClick={() =>
                                     openPhotoPicker(item.mediaId, (newId) => {
                                       const items = [...(activeSection.draft.items || [])];
-                                      items[idx] = { ...item, mediaId: newId };
+                                      items[idx] = {
+                                        ...item,
+                                        mediaId: newId,
+                                        galleryMediaIds: item.galleryMediaIds?.map((id) => id === item.mediaId ? newId : id),
+                                        hiddenGalleryMediaIds: item.hiddenGalleryMediaIds?.map((id) => id === item.mediaId ? newId : id),
+                                      };
                                       updateLocalSection({ ...activeSection, draft: { ...activeSection.draft, items } });
                                     })
                                   }
@@ -713,11 +742,31 @@ export function AdminDashboardClient({
                               }}
                               className="w-full rounded border border-[#494331]/20 bg-white px-2.5 py-1 text-xs"
                             />
-                            {item.mediaId !== undefined && (
+                            {activeSection.sectionKey === 'best-products' && (
+                              <div className="flex gap-2">
+                                <input
+                                  type="text"
+                                  aria-label={`Link for ${item.title}`}
+                                  placeholder="Product page link, e.g. /products/timber-round-logs/"
+                                  value={item.href || ''}
+                                  onChange={(e) => {
+                                    const items = [...(activeSection.draft.items || [])];
+                                    items[idx] = { ...item, href: e.target.value };
+                                    updateLocalSection({ ...activeSection, draft: { ...activeSection.draft, items } });
+                                  }}
+                                  className="flex-1 min-w-0 rounded border border-[#494331]/20 bg-white px-2.5 py-1 text-xs"
+                                />
+                                <button type="button" onClick={() => {
+                                  const items = (activeSection.draft.items || []).filter((entry) => entry.id !== item.id);
+                                  updateLocalSection({ ...activeSection, draft: { ...activeSection.draft, items } });
+                                }} className="rounded border border-red-700/30 px-2 py-1 text-xs text-red-700">Remove</button>
+                              </div>
+                            )}
+                            {item.mediaId !== undefined && activeSection.sectionKey === 'get-inspired' && (
                               <div className="pt-2 border-t border-[#494331]/10 space-y-2">
                                 <div className="flex flex-wrap items-center justify-between gap-2">
                                   <span className="text-[10px] font-semibold uppercase tracking-wider text-[#878472]">
-                                    Category Photos ({Array.from(new Set([item.mediaId, ...(item.galleryMediaIds || [])].filter(Boolean))).length})
+                                    Collection Photos ({getSectionPhotoIds(item).length}) · first visible photo is the cover
                                   </span>
                                   <div className="flex flex-wrap gap-1.5">
                                     <button
@@ -725,9 +774,7 @@ export function AdminDashboardClient({
                                       onClick={() =>
                                         openPhotoPicker(undefined, (newId) => {
                                           const items = [...(activeSection.draft.items || [])];
-                                          const nextGallery = Array.from(
-                                            new Set([item.mediaId, ...(item.galleryMediaIds || []), newId].filter(Boolean) as string[])
-                                          );
+                                          const nextGallery = Array.from(new Set([...getSectionPhotoIds(item), newId]));
                                           items[idx] = { ...item, galleryMediaIds: nextGallery };
                                           updateLocalSection({ ...activeSection, draft: { ...activeSection.draft, items } });
                                         })
@@ -763,9 +810,7 @@ export function AdminDashboardClient({
                                               media: [...data.uploaded, ...prev.media],
                                             }));
                                             const items = [...(activeSection.draft.items || [])];
-                                            const nextGallery = Array.from(
-                                              new Set([item.mediaId, ...(item.galleryMediaIds || []), ...newIds].filter(Boolean) as string[])
-                                            );
+                                            const nextGallery = Array.from(new Set([...getSectionPhotoIds(item), ...newIds]));
                                             items[idx] = { ...item, galleryMediaIds: nextGallery };
                                             updateLocalSection({ ...activeSection, draft: { ...activeSection.draft, items } });
                                             showToast('ok', `Added ${newIds.length} photo(s) to ${item.title}`);
@@ -780,34 +825,83 @@ export function AdminDashboardClient({
                                   </div>
                                 </div>
                                 <div className="flex flex-wrap gap-2">
-                                  {Array.from(new Set([item.mediaId, ...(item.galleryMediaIds || [])].filter(Boolean) as string[])).map((gId) => (
-                                    <div key={gId} className="relative group/thumb h-12 w-16 rounded overflow-hidden border border-[#494331]/25 bg-[#222222]">
-                                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                                      <img src={getMediaUrlById(gId)} alt="" className="h-full w-full object-cover" />
-                                      {gId !== item.mediaId && (
-                                        <button
-                                          type="button"
-                                          title="Remove photo"
-                                          onClick={() => {
-                                            const items = [...(activeSection.draft.items || [])];
-                                            items[idx] = {
-                                              ...item,
-                                              galleryMediaIds: (item.galleryMediaIds || []).filter((id) => id !== gId),
-                                            };
-                                            updateLocalSection({ ...activeSection, draft: { ...activeSection.draft, items } });
+                                  {getSectionPhotoIds(item).map((gId, photoIndex, photos) => {
+                                    const hidden = item.hiddenGalleryMediaIds?.includes(gId) || false;
+                                    const updatePhotoItem = (changes: Partial<typeof item>) => {
+                                      const items = [...(activeSection.draft.items || [])];
+                                      items[idx] = { ...item, ...changes };
+                                      updateLocalSection({ ...activeSection, draft: { ...activeSection.draft, items } });
+                                    };
+                                    return (
+                                    <div key={gId} data-photo-id={gId} data-photo-item={item.id} className={`w-28 rounded border border-[#494331]/20 bg-white p-1.5 space-y-1 ${draggingPhotoId === gId ? 'opacity-50 ring-2 ring-[#B87333]' : ''}`}>
+                                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                                        <img
+                                          src={getMediaUrlById(gId)}
+                                          alt=""
+                                          draggable={false}
+                                          title="Drag to reorder"
+                                          onPointerDown={(event) => {
+                                            if (event.button !== 0) return;
+                                            draggedPhoto.current = { itemId: item.id, photoId: gId, x: event.clientX, y: event.clientY };
+                                            event.currentTarget.setPointerCapture(event.pointerId);
                                           }}
-                                          className="absolute top-0.5 right-0.5 rounded bg-black/75 px-1 text-[9px] text-white opacity-0 group-hover/thumb:opacity-100 transition"
-                                        >
-                                          ×
-                                        </button>
-                                      )}
-                                    </div>
-                                  ))}
+                                          onPointerMove={(event) => {
+                                            const drag = draggedPhoto.current;
+                                            if (drag && Math.hypot(event.clientX - drag.x, event.clientY - drag.y) > 5) setDraggingPhotoId(drag.photoId);
+                                          }}
+                                          onPointerUp={(event) => {
+                                            const drag = draggedPhoto.current;
+                                            const target = document.elementFromPoint(event.clientX, event.clientY)?.closest<HTMLElement>('[data-photo-id]');
+                                            if (drag && drag.itemId === item.id && target?.dataset.photoItem === item.id && Math.hypot(event.clientX - drag.x, event.clientY - drag.y) > 5) {
+                                              const reordered = [...photos];
+                                              const from = reordered.indexOf(drag.photoId);
+                                              const to = reordered.indexOf(target.dataset.photoId || '');
+                                              if (from !== -1 && to !== -1 && from !== to) {
+                                                reordered.splice(to, 0, reordered.splice(from, 1)[0]);
+                                                updatePhotoItem({ galleryMediaIds: reordered });
+                                              }
+                                            }
+                                            draggedPhoto.current = null;
+                                            setDraggingPhotoId(null);
+                                          }}
+                                          onPointerCancel={() => { draggedPhoto.current = null; setDraggingPhotoId(null); }}
+                                          className={`h-16 w-full touch-none cursor-grab rounded object-cover active:cursor-grabbing ${hidden ? 'opacity-40' : ''}`}
+                                        />
+                                        <p className="text-[10px] text-[#494331]">{hidden ? 'Hidden' : 'Visible'}</p>
+                                        <div className="flex justify-between gap-1">
+                                          <button type="button" aria-label={`Move photo ${photoIndex + 1} left`} disabled={photoIndex === 0} onClick={() => {
+                                            const reordered = [...photos];
+                                            [reordered[photoIndex - 1], reordered[photoIndex]] = [reordered[photoIndex], reordered[photoIndex - 1]];
+                                            updatePhotoItem({ galleryMediaIds: reordered });
+                                          }} className="rounded border p-1 disabled:opacity-30"><ArrowUp className="h-3 w-3 -rotate-90" /></button>
+                                          <button type="button" aria-label={`Move photo ${photoIndex + 1} right`} disabled={photoIndex === photos.length - 1} onClick={() => {
+                                            const reordered = [...photos];
+                                            [reordered[photoIndex], reordered[photoIndex + 1]] = [reordered[photoIndex + 1], reordered[photoIndex]];
+                                            updatePhotoItem({ galleryMediaIds: reordered });
+                                          }} className="rounded border p-1 disabled:opacity-30"><ArrowUp className="h-3 w-3 rotate-90" /></button>
+                                          <button type="button" aria-label={`${hidden ? 'Show' : 'Hide'} photo ${photoIndex + 1}`} onClick={() => {
+                                            const hiddenIds = item.hiddenGalleryMediaIds || [];
+                                            updatePhotoItem({ hiddenGalleryMediaIds: hidden ? hiddenIds.filter((id) => id !== gId) : [...hiddenIds, gId] });
+                                          }} className="rounded border p-1">{hidden ? <EyeOff className="h-3 w-3" /> : <Eye className="h-3 w-3" />}</button>
+                                          {gId !== item.mediaId && <button type="button" aria-label={`Remove photo ${photoIndex + 1}`} onClick={() => updatePhotoItem({ galleryMediaIds: photos.filter((id) => id !== gId), hiddenGalleryMediaIds: (item.hiddenGalleryMediaIds || []).filter((id) => id !== gId) })} className="rounded border p-1"><Trash2 className="h-3 w-3" /></button>}
+                                        </div>
+                                      </div>
+                                    );
+                                  })}
                                 </div>
                               </div>
                             )}
                           </div>
                         ))}
+                        {activeSection.sectionKey === 'best-products' && (
+                          <button type="button" onClick={() => {
+                            const items = [...(activeSection.draft.items || []), {
+                              id: `best-product-${crypto.randomUUID()}`,
+                              title: 'New product', description: '', mediaId: '', href: '/products/timber-plywood/',
+                            }];
+                            updateLocalSection({ ...activeSection, draft: { ...activeSection.draft, items } });
+                          }} className="rounded border border-[#494331] px-3 py-2 text-xs font-semibold text-[#494331]">+ Add product</button>
+                        )}
                       </div>
                     )}
 
@@ -1003,7 +1097,7 @@ export function AdminDashboardClient({
                     >
                       <div className={`${mediaView === 'list' ? 'h-16 w-24 shrink-0' : 'aspect-[4/3]'} bg-[#222222] relative overflow-hidden`}>
                         {/* eslint-disable-next-line @next/next/no-img-element */}
-                        <img src={m.url} alt={m.altText} className="h-full w-full object-cover" />
+                        <img src={getPublicMediaUrl(m.url)} alt={m.altText} className="h-full w-full object-cover" />
                         <span className="absolute bottom-1.5 left-1.5 rounded bg-[#222222]/85 px-1.5 py-0.5 text-[9px] uppercase tracking-wider text-[#DCE0D9]">
                           {m.sourceStatus === 'original' ? 'Original' : m.sourceStatus === 'ai_generated' ? 'AI' : 'Placeholder'}
                         </span>
@@ -1024,7 +1118,7 @@ export function AdminDashboardClient({
                 <div className="lg:col-span-4 rounded-sm border border-[#494331]/15 bg-[#EAECE7] p-5 space-y-4 h-fit">
                   <div className="aspect-[16/10] overflow-hidden rounded-sm bg-[#222222]">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={selectedMedia.url} alt={selectedMedia.altText} className="h-full w-full object-cover" />
+                    <img src={getPublicMediaUrl(selectedMedia.url)} alt={selectedMedia.altText} className="h-full w-full object-cover" />
                   </div>
 
                   <div className="flex flex-wrap gap-2">

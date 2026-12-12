@@ -5,6 +5,8 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { Menu, X, ArrowUpRight } from 'lucide-react';
 import type { ProductCategory } from '@/lib/cms/types';
+import { getPublicMediaUrl } from '@/lib/supabase/public-media';
+import { StorageImage } from './StorageImage';
 
 export interface NavbarProps {
   companyName: string;
@@ -37,9 +39,11 @@ export function Navbar({
   }, [pathname]);
 
   const transparent = isHomeHero && !scrolled;
+  const monogram = transparent ? '/brand/monogram-light.png' : '/brand/monogram-dark.png';
 
   return (
     <header
+      data-curtain-nav
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
         transparent
           ? 'bg-transparent text-[#DCE0D9]'
@@ -62,9 +66,9 @@ export function Navbar({
             // eslint-disable-next-line @next/next/no-img-element
             <img src={logoUrl} alt={companyName} className="h-11 w-auto object-contain" />
           ) : (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img
-              src={transparent ? '/brand/monogram-light.png' : '/brand/monogram-dark.png'}
+            <StorageImage
+              src={getPublicMediaUrl(monogram)}
+              fallbackSrc={monogram}
               alt=""
               className="h-10 sm:h-11 w-auto object-contain shrink-0 transition-opacity duration-300"
             />
@@ -84,7 +88,7 @@ export function Navbar({
         </Link>
 
         {/* Desktop Nav — Direct Links (No Popup) */}
-        <nav className="hidden lg:flex items-center gap-8 text-sm font-medium tracking-wide">
+        <nav className="premium-nav hidden lg:flex items-center gap-8 text-sm font-medium tracking-wide">
           <Link href="/timber-suppliers-mysuru/" className="hover:opacity-70 transition">
             Home
           </Link>

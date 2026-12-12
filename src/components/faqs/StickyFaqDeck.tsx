@@ -1,12 +1,13 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { motion, AnimatePresence } from 'motion/react';
+import { motion, useReducedMotion } from 'motion/react';
 import type { FaqItem } from '@/lib/cms/types';
 
 export function StickyFaqDeck({ faqs }: { faqs: FaqItem[] }) {
   const containerRef = useRef<HTMLDivElement>(null);
   const [revealedIds, setRevealedIds] = useState<Set<string>>(() => new Set());
+  const reducedMotion = useReducedMotion();
 
   useEffect(() => {
     let lastY = window.scrollY;
@@ -77,9 +78,18 @@ export function StickyFaqDeck({ faqs }: { faqs: FaqItem[] }) {
             initial={{ opacity: 0.6, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.15 }}
-            transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ duration: reducedMotion ? 0 : 0.7, ease: [0.22, 1, 0.36, 1] }}
             onClick={() => toggleCard(faq.id)}
-            className={`cursor-pointer rounded-none border p-7 sm:p-10 transition-all duration-500 ${isRevealed
+            role="button"
+            tabIndex={0}
+            aria-expanded={isRevealed}
+            onKeyDown={(event) => {
+              if (event.key === 'Enter' || event.key === ' ') {
+                event.preventDefault();
+                toggleCard(faq.id);
+              }
+            }}
+            className={`cursor-pointer rounded-none border p-7 sm:p-10 transition-colors duration-700 ${isRevealed
               ? 'bg-[#222222] border-[#D99455]/55 shadow-[0_18px_42px_-16px_rgba(34,34,34,0.45)]'
               : 'bg-[#EAECE7] border-[#494331]/15 shadow-sm hover:border-[#B87333]/40'
               }`}
@@ -106,22 +116,17 @@ export function StickyFaqDeck({ faqs }: { faqs: FaqItem[] }) {
                   {faq.question}
                 </h3>
 
-                <AnimatePresence initial={false}>
-                  {isRevealed && (
                     <motion.div
-                      key="answer"
-                      initial={{ height: 0, opacity: 0, y: 10 }}
-                      animate={{ height: 'auto', opacity: 1, y: 0 }}
-                      exit={{ height: 0, opacity: 0, y: -6 }}
-                      transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+                      initial={false}
+                      animate={{ opacity: isRevealed ? 1 : 0, y: isRevealed || reducedMotion ? 0 : 12 }}
+                      transition={{ duration: reducedMotion ? 0 : 0.55, ease: [0.22, 1, 0.36, 1] }}
+                      aria-hidden={!isRevealed}
                       className="overflow-hidden"
                     >
                       <p className="mt-5 pt-5 text-base sm:text-lg text-[#DCE0D9]/90 leading-relaxed border-t border-[#DCE0D9]/12">
                         {faq.answer}
                       </p>
                     </motion.div>
-                  )}
-                </AnimatePresence>
               </div>
             </div>
           </motion.article>

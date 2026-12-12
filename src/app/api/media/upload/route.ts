@@ -1,15 +1,10 @@
-import fs from 'node:fs';
 import path from 'node:path';
 import { revalidatePath } from 'next/cache';
 import { NextRequest, NextResponse } from 'next/server';
 import sharp from 'sharp';
 import { getAdminSession } from '@/lib/auth';
 import { getMediaUsage, readCmsStore, writeCmsStore } from '@/lib/cms/store';
-import {
-  ensureMediaBucket,
-  getSupabaseAdmin,
-  isSupabaseStorageConfigured,
-} from '@/lib/supabase/server';
+import { ensureMediaBucket, getSupabaseAdmin } from '@/lib/supabase/server';
 import type { MediaAsset } from '@/lib/cms/types';
 
 const ALLOWED_TYPES = ['image/jpeg', 'image/png', 'image/webp', 'image/avif'];
@@ -46,19 +41,17 @@ export async function POST(req: NextRequest) {
     }
 
     const sb = getSupabaseAdmin();
-    if (process.env.NEXT_PUBLIC_SUPABASE_URL && !sb) {
+    if (!sb) {
       return NextResponse.json(
         {
           error:
-            'Supabase URL is set, but SUPABASE_SERVICE_ROLE_KEY is missing in .env.local. Add it to store images strictly in Supabase Storage.',
+            'Photo uploads require NEXT_PUBLIC_SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY to be configured on the server.',
         },
         { status: 500 }
       );
     }
 
-    if (sb) {
-      await ensureMediaBucket(sb, 'media');
-    }
+    await ensureMediaBucket(sb, 'media');
 
     const store = await readCmsStore();
     const createdOrUpdated: MediaAsset[] = [];
@@ -89,24 +82,13 @@ export async function POST(req: NextRequest) {
         .webp({ quality: 86 })
         .toBuffer({ resolveWithObject: true });
 
-      let url = '';
-      if (sb && isSupabaseStorageConfigured()) {
-        const storagePath = `library/${outName}`;
-        const { error: upErr } = await sb.storage.from('media').upload(storagePath, webpBuf, {
-          contentType: 'image/webp',
-          upsert: false,
-        });
-        if (upErr) {
-          throw new Error(`Supabase Storage upload failed: ${upErr.message}`);
-        }
-        const { data: pub } = sb.storage.from('media').getPublicUrl(storagePath);
-        url = pub.publicUrl;
-      } else {
-        const uploadDir = path.join(process.cwd(), '.data', 'uploads', 'library');
-        fs.mkdirSync(uploadDir, { recursive: true });
-        fs.writeFileSync(path.join(uploadDir, outName), webpBuf);
-        url = `/api/media/file/library/${outName}`;
-      }
+      const storagePath = `library/${outName}`;
+      const { error: upErr } = await sb.storage.from('media').upload(storagePath, webpBuf, {
+        contentType: 'image/webp',
+        upsert: false,
+      });
+      if (upErr) throw new Error(`Supabase Storage upload failed: ${upErr.message}`);
+      const url = sb.storage.from('media').getPublicUrl(storagePath).data.publicUrl;
 
       if (replaceMediaId && files.length === 1) {
         const idx = store.media.findIndex((m) => m.id === replaceMediaId);
