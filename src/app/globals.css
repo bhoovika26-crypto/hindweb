@@ -99,6 +99,69 @@ html[data-curtain-pending] .curtain-reveal {
   text-transform: uppercase;
 }
 
+/* Compact quote form in the popup. Small screens remain scrollable. */
+.quote-popup form {
+  padding: 1.25rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.quote-popup form > * {
+  margin-block: 0;
+}
+
+.quote-popup form > div:first-child {
+  padding-right: 3rem;
+}
+
+.quote-popup form h2 {
+  font-size: 2rem;
+  line-height: 1;
+}
+
+.quote-popup form > .grid {
+  gap: 0.65rem;
+}
+
+.quote-popup form label {
+  margin-bottom: 0.25rem;
+}
+
+.quote-popup form input:not([type='file']),
+.quote-popup form select,
+.quote-popup form textarea {
+  padding-top: 0.45rem;
+  padding-bottom: 0.45rem;
+}
+
+.quote-popup form textarea {
+  min-height: 3rem;
+}
+
+.quote-popup form button[type='submit'] {
+  padding-top: 0.7rem;
+  padding-bottom: 0.7rem;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  body.custom-cursor-active .quote-popup,
+  body.custom-cursor-active .quote-popup * {
+    cursor: auto;
+  }
+
+  body.custom-cursor-active .quote-popup button,
+  body.custom-cursor-active .quote-popup select,
+  body.custom-cursor-active .quote-popup label:has(input[type='file']) {
+    cursor: pointer;
+  }
+
+  body.custom-cursor-active .quote-popup input:not([type='file']),
+  body.custom-cursor-active .quote-popup textarea {
+    cursor: text;
+  }
+}
+
 /* A scroll-driven frame adds depth without changing section dimensions. */
 .section-scroll-frame {
   position: relative;

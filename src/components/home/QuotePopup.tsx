@@ -48,13 +48,13 @@ export function QuotePopup({ heroRef }: { heroRef: RefObject<HTMLDivElement | nu
       aria-label="Request a Quote"
       data-lenis-prevent
       onClick={(event) => { if (event.target === event.currentTarget) event.currentTarget.close(); }}
-      className="m-auto max-h-[90dvh] w-[min(94vw,48rem)] overflow-y-auto rounded-xl bg-[#EAECE7] p-0 text-[#222222] shadow-2xl backdrop:bg-[#222222]/70 backdrop:backdrop-blur-sm"
+      className="quote-popup m-auto max-h-[94dvh] w-[min(94vw,52rem)] overflow-y-auto rounded-xl bg-[#EAECE7] p-0 text-[#222222] shadow-2xl backdrop:bg-[#222222]/70 backdrop:backdrop-blur-sm"
     >
       <div className="relative">
         <button type="button" autoFocus onClick={() => dialogRef.current?.close()} aria-label="Close quote request" className="absolute right-4 top-4 z-10 flex h-10 w-10 items-center justify-center rounded-full border border-[#494331]/25 bg-[#EAECE7] text-[#494331] hover:bg-[#DCE0D9] transition">
           <X className="h-5 w-5" />
         </button>
-        <EnquiryForm />
+        <EnquiryForm compact />
       </div>
     </dialog>
   );

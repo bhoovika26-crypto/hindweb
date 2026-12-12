@@ -23,9 +23,11 @@ type FormValues = z.infer<typeof schema>;
 export function EnquiryForm({
   defaultCategory = '',
   defaultProduct = '',
+  compact = false,
 }: {
   defaultCategory?: string;
   defaultProduct?: string;
+  compact?: boolean;
 }) {
   const [attachment, setAttachment] = useState<File | null>(null);
   const [serverError, setServerError] = useState<string | null>(null);
@@ -206,7 +208,7 @@ export function EnquiryForm({
           Message / Size List
         </label>
         <textarea
-          rows={4}
+          rows={compact ? 2 : 4}
           {...register('message')}
           className="w-full rounded-sm border border-[#494331]/25 bg-[#DCE0D9]/60 px-3.5 py-2.5 text-sm text-[#222222] focus:outline-none focus:border-[#494331]"
           placeholder="Share required sizes, grade preference, or delivery timeline..."

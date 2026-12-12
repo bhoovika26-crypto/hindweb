@@ -32,7 +32,7 @@ export function CustomCursor() {
       const target = e.target as HTMLElement | null;
       if (!target) return;
 
-      const isInput = target.closest('input, textarea, select, [contenteditable="true"]');
+      const isInput = target.closest('dialog, input, textarea, select, [contenteditable="true"]');
       if (isInput) {
         setLabel('');
         if (ringRef.current) ringRef.current.style.opacity = '0';
